@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 02:00 UTC",
+ "generated": "2026-12-02 02:00 UTC",
  "questions": [
   {
    "id": "area",
@@ -14,7 +14,7 @@
     {
      "value": "Databases & storage",
      "label": "Databases & storage",
-     "count": 65
+     "count": 66
     },
     {
      "value": "Streaming & messaging",
@@ -181,7 +181,7 @@
     {
      "value": "Rust",
      "label": "Rust",
-     "count": 8
+     "count": 9
     },
     {
      "value": "SQL",
@@ -208,7 +208,7 @@
     {
      "value": "A library or framework I embed in my code",
      "label": "A library or framework I embed in my code",
-     "count": 107
+     "count": 108
     },
     {
      "value": "A server or platform I run",
@@ -2213,7 +2213,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-11-24",
+   "lastRelease": "2026-12-01",
    "committers": 132
   },
   {
@@ -3410,7 +3410,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-11-13",
+   "lastRelease": "2026-12-01",
    "committers": 35
   },
   {
@@ -4552,7 +4552,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-11-25",
+   "lastRelease": "2026-12-01",
    "committers": 29
   },
   {
@@ -4956,15 +4956,20 @@
   {
    "id": "reqsign",
    "name": "Apache Reqsign",
-   "desc": "signing HTTP requests to cloud services",
-   "homepage": "https://reqsign.apache.org",
+   "desc": "Signing HTTP requests without heavy SDKs.",
+   "homepage": "https://reqsign.apache.org/",
    "pmc": "reqsign",
-   "language": [],
+   "language": [
+    "Rust"
+   ],
    "area": [
+    "Databases & storage",
     "Web, HTTP & APIs",
     "Cloud & infrastructure"
    ],
-   "kind": [],
+   "kind": [
+    "A library or framework I embed in my code"
+   ],
    "maturity": [
     "young"
    ],

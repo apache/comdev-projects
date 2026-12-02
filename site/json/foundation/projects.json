@@ -51036,6 +51036,11 @@
 "pmc": "flink",
 "release": [
 {
+"created": "2026-12-01",
+"name": "Apache Flink Shaded",
+"revision": "20.1"
+},
+{
 "created": "2026-08-31",
 "name": "Apache Flink Shaded",
 "revision": "22.0"
@@ -75475,6 +75480,16 @@
 "C++"
 ],
 "release": [
+{
+"created": "2026-12-01",
+"name": "Apache Kudu",
+"revision": "1.17.2"
+},
+{
+"created": "2026-12-01",
+"name": "Apache Kudu",
+"revision": "1.18.3"
+},
 {
 "created": "2026-11-13",
 "name": "Apache Kudu",
@@ -105674,6 +105689,11 @@
 "pmc": "pekko",
 "release": [
 {
+"created": "2026-12-01",
+"name": "Apache Pekko Connectors",
+"revision": "2.0.0"
+},
+{
 "created": "2026-04-09",
 "name": "Apache Pekko Connectors",
 "revision": "2.0.0-M1"
@@ -106098,6 +106118,11 @@
 "name": "Apache Pekko sbt-paradox",
 "pmc": "pekko",
 "release": [
+{
+"created": "2026-12-01",
+"name": "Apache Pekko sbt-paradox",
+"revision": "2.0.0"
+},
 {
 "created": "2024-03-15",
 "name": "Apache Pekko sbt-paradox",
@@ -113719,9 +113744,13 @@
 "status": "retired"
 },
 "reqsign": {
+"bug-database": "https://github.com/apache/reqsign/issues",
 "created": "2022-03-12",
-"homepage": "https://reqsign.apache.org",
+"description": "Apache Reqsign signs HTTP requests for cloud object storage and API services in Rust without pulling in heavy provider SDKs.",
+"download-page": "https://reqsign.apache.org/download/",
+"homepage": "https://reqsign.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://reqsign.apache.org/community/",
 "maintainer": [
 {
 "mbox": "mailto:dev@reqsign.apache.org",
@@ -113730,6 +113759,9 @@
 ],
 "name": "Apache Reqsign",
 "pmc": "reqsign",
+"programming-language": [
+"Rust"
+],
 "release": [
 {
 "created": "2026-11-30",
@@ -113747,6 +113779,10 @@
 "revision": "0.20.8"
 }
 ],
+"repository": [
+"https://github.com/apache/reqsign.git"
+],
+"shortdesc": "Signing HTTP requests without heavy SDKs.",
 "source": "release-catalog",
 "status": "active"
 },
