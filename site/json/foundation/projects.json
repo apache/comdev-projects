@@ -77122,14 +77122,14 @@
 "status": "retired"
 },
 "logging-flume": {
-"bug-database": "https://issues.apache.org/jira/browse/FLUME",
+"bug-database": "https://github.com/apache/logging-flume/issues",
 "category": [
 "big-data"
 ],
 "created": "2012-01-05",
-"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store",
-"download-page": "https://flume.apache.org/download.html",
-"homepage": "https://flume.apache.org",
+"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.\n\nA Flume agent is assembled from sources, which receive or poll events, channels, which buffer them, and sinks,\nwhich deliver them to the next agent or to their final destination. Its streaming data flow model offers\ntunable reliability, as well as failover and recovery mechanisms.\n\nThis project contains the Flume agent, the client SDK and the plugin API, together with the built-in sources,\nchannels and sinks, such as the taildir, syslog and netcat sources and the file and spillable memory channels,\nthe configuration filters and the monitoring services. Additional components are released by the other Apache\nFlume projects.",
+"download-page": "https://flume.apache.org/2.x/download.html",
+"homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "mailing-list": "https://flume.apache.org/mailinglists.html",
 "maintainer": [
@@ -77231,15 +77231,181 @@
 }
 ],
 "repository": [
-"https://git-wip-us.apache.org/repos/asf?p=flume.git"
+"https://github.com/apache/logging-flume.git"
 ],
 "shortdesc": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store.",
 "source": "release-catalog",
 "status": "active"
 },
-"logging-flume-spring-boot": {
-"created": "2023-03-16",
+"logging-flume-http": {
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume HTTP",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-jdbc": {
+"bug-database": "https://github.com/apache/logging-flume-jdbc/issues",
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume JDBC provides a channel that stores events in a relational database through JDBC, so that they\nsurvive restarts of the Flume agent. Embedded Apache Derby and MySQL databases are supported.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/jdbc/download.html",
+"homepage": "https://flume.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume JDBC",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"repository": [
+"https://github.com/apache/logging-flume-jdbc.git"
+],
+"shortdesc": "Apache Flume JDBC provides the JDBC channel for Apache Flume.",
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-jms": {
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume JMS",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-kafka": {
+"bug-database": "https://github.com/apache/logging-flume-kafka/issues",
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume Kafka provides the components that let Flume agents interact with Apache Kafka: the Kafka source\nconsumes events from Kafka topics, the Kafka sink publishes events to Kafka topics, and the Kafka channel uses\na Kafka topic to buffer events durably.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/kafka/download.html",
+"homepage": "https://flume.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume Kafka",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"repository": [
+"https://github.com/apache/logging-flume-kafka.git"
+],
+"shortdesc": "Apache Flume Kafka provides the Kafka source, sink and channel for Apache Flume.",
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-mongodb": {
+"bug-database": "https://github.com/apache/logging-flume-mongodb/issues",
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume MongoDB provides a sink that writes Flume events to MongoDB collections.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/mongodb/download.html",
+"homepage": "https://flume.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume MongoDB",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"repository": [
+"https://github.com/apache/logging-flume-mongodb.git"
+],
+"shortdesc": "Apache Flume MongoDB provides the MongoDB sink for Apache Flume.",
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-rpc": {
+"bug-database": "https://github.com/apache/logging-flume-rpc/issues",
+"category": [
+"big-data"
+],
+"created": "2026-12-03",
+"description": "Apache Flume RPC provides the Avro and Thrift RPC protocols, which are used to chain Flume agents and to send\nevents from applications to Flume: the RPC clients, which only depend on the Flume SDK, and the corresponding\nsources and sinks. It also provides the spooling directory source, which ingests the files dropped in a\ndirectory, and the embedded agent, which runs a Flume agent inside an application.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/rpc/download.html",
+"homepage": "https://flume.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
+"maintainer": [
+{
+"mbox": "mailto:dev@logging.apache.org",
+"name": "Apache Logging Services PMC"
+}
+],
+"name": "Apache Flume RPC",
+"pmc": "logging",
+"programming-language": [
+"Java"
+],
+"repository": [
+"https://github.com/apache/logging-flume-rpc.git"
+],
+"shortdesc": "Apache Flume RPC provides the Avro and Thrift RPC clients, sources and sinks for Apache Flume.",
+"source": "release-catalog",
+"status": "active"
+},
+"logging-flume-spring-boot": {
+"bug-database": "https://github.com/apache/logging-flume-spring-boot/issues",
+"category": [
+"big-data"
+],
+"created": "2023-03-16",
+"description": "Apache Flume Spring Boot provides the minimal framework required to build a Flume agent as a Spring Boot\napplication: the sources, channels and sinks of the agent are created as Spring beans and configured through\nthe Spring Boot configuration.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/spring-boot/download.html",
+"homepage": "https://flume.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -77248,6 +77414,9 @@
 ],
 "name": "Apache Flume Spring Boot",
 "pmc": "logging",
+"programming-language": [
+"Java"
+],
 "release": [
 {
 "created": "2023-04-03",
@@ -77255,6 +77424,10 @@
 "revision": "2.0.0"
 }
 ],
+"repository": [
+"https://github.com/apache/logging-flume-spring-boot.git"
+],
+"shortdesc": "Apache Flume Spring Boot lets you build Apache Flume agents as Spring Boot applications.",
 "source": "release-catalog",
 "status": "active"
 },
@@ -97837,6 +98010,11 @@
 "name": "Apache NiFi Api",
 "pmc": "nifi",
 "release": [
+{
+"created": "2026-12-03",
+"name": "Apache NiFi Api",
+"revision": "2.17.0"
+},
 {
 "created": "2026-11-03",
 "name": "Apache NiFi Api",

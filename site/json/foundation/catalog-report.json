@@ -1,14 +1,21 @@
 {
-"catalog_entries": 1490,
+"catalog_entries": 1496,
 "dropped_ids": [],
-"new_ids": [],
+"new_ids": [
+"logging-flume-http",
+"logging-flume-jdbc",
+"logging-flume-jms",
+"logging-flume-kafka",
+"logging-flume-mongodb",
+"logging-flume-rpc"
+],
 "pre_whimsy_retired_to_attic": {
 "avalon": 36,
 "java": 3,
 "xml": 2,
 "zest": 2
 },
-"projects_written": 1492,
+"projects_written": 1498,
 "retired_in_active_committees": [
 "activemq-apollo",
 "activemq-camel",
@@ -185,7 +192,7 @@
 "ws-xmlrpc"
 ],
 "status_counts": {
-"active": 1039,
+"active": 1045,
 "retired": 451
 },
 "stub_committees": [
