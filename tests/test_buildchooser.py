@@ -135,3 +135,12 @@ def test_questions_only_have_options_with_enough_projects(chooser):
         for o in q['options']:
             if 'count' in o:
                 assert o['count'] >= bc.MIN_OPTION_PROJECTS
+
+
+def test_unchanged_data_does_not_rewrite_chooser_json(chooser, tmp_path):
+    """Re-running with the same data must leave the file alone, even though 'generated' changes."""
+    import os
+    out = tmp_path / 'chooser.json'
+    os.utime(out, (1000, 1000))
+    bc.main()
+    assert os.path.getmtime(out) == 1000

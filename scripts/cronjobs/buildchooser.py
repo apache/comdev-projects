@@ -29,6 +29,8 @@ import json
 import os
 import re
 
+from jsonutils import write_json
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 JSON = os.path.join(HERE, '..', '..', 'site', 'json', 'foundation')
 OUT = os.path.join(JSON, 'chooser.json')
@@ -280,8 +282,8 @@ def main():
     out = {'generated': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
            'questions': questions,
            'projects': sorted(records, key=lambda r: r['name'].lower())}
-    with open(OUT, 'w', encoding='utf-8') as f:
-        json.dump(out, f, indent=1, sort_keys=False)
+    # 'generated' changes every run; do not rewrite the file for that alone
+    write_json(out, OUT, ignore_keys=('generated',), indent=1, sort_keys=False)
     print('Wrote %s: %d projects, %d questions' % (OUT, len(records), len(questions)))
 
 

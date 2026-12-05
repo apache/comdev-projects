@@ -37,6 +37,8 @@ import urllib.request
 from collections import defaultdict
 from os.path import dirname, join, realpath
 
+from jsonutils import write_json
+
 CATALOG_URL = 'https://release-catalog.apache.org/project_releases.json'
 # Podlings are in a separate file, keyed by podling id
 PODLING_CATALOG_URL = 'https://release-catalog.apache.org/podling_releases.json'
@@ -78,8 +80,7 @@ def fetch_catalog(local_file=None, url=CATALOG_URL, cache=CACHE, minimum=100):
         if not isinstance(data, dict) or len(data) < minimum:
             raise ValueError('catalog looks truncated (%d entries)' % len(data or {}))
         os.makedirs(dirname(CACHE), exist_ok=True)
-        with open(CACHE, 'w', encoding='utf-8') as f:
-            json.dump(data, f)
+        write_json(data, CACHE)
         return data
     except Exception as e:  # network trouble: keep yesterday's data rather than blanking the site
         print('WARN: could not fetch %s (%s); using cached copy' % (CATALOG_URL, e))
@@ -232,8 +233,7 @@ def main():
         return
 
     def dump(path, obj):
-        with open(path, 'w', encoding='utf-8') as f:
-            json.dump(obj, f, sort_keys=True, indent=0, ensure_ascii=False)
+        write_json(obj, path, sort_keys=True, indent=0, ensure_ascii=False)
 
     os.makedirs(PROJECTS_DIR, exist_ok=True)
     for key, p in projects.items():

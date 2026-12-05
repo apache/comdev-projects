@@ -6,6 +6,7 @@ import re
 import json
 from datetime import datetime
 from urlutils import URLopen
+from jsonutils import write_json
 
 """
 Reads https://incubator.apache.org/podlings.xml
@@ -120,13 +121,9 @@ for i in js:
     current += i['retired']
     
 print("Writing podlings.json")
-with open('../../site/json/foundation/podlings.json', 'w', encoding='utf-8') as f:
-    json.dump(cpods, f, sort_keys=True, indent=0, ensure_ascii=False)
-    f.close()
+write_json(cpods, '../../site/json/foundation/podlings.json', sort_keys=True, indent=0, ensure_ascii=False)
 
 print("Writing podlings-history.json")
-with open('../../site/json/foundation/podlings-history.json', 'w', encoding='utf-8') as f:
-    json.dump(cpodsHistory, f, sort_keys=True, indent=0, ensure_ascii=False)
-    f.close()
+write_json(cpodsHistory, '../../site/json/foundation/podlings-history.json', sort_keys=True, indent=0, ensure_ascii=False)
 
 print("All done!")

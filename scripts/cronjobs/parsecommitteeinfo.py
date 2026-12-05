@@ -29,6 +29,7 @@ import datetime
 import sendmail
 
 from urlutils import URLopen, URLexists
+from jsonutils import write_json
 
 sys.path.append("..") # module committee_info is in parent directory
 import committee_info
@@ -262,13 +263,9 @@ for previous in committeesPrevious:
         committeesRetired.append(previous)
 
 print("Writing json/foundation/committees.json...")
-with open("../../site/json/foundation/committees.json", "w", encoding='utf-8') as f:
-    json.dump(committeesList, f, sort_keys=True, indent=0)
-    f.close()
+write_json(committeesList, "../../site/json/foundation/committees.json", sort_keys=True, indent=0)
 
 print("Writing json/foundation/committees-retired.json...")
-with open("../../site/json/foundation/committees-retired.json", "w", encoding='utf-8') as f:
-    json.dump(committeesRetired, f, sort_keys=True, indent=0)
-    f.close()
+write_json(committeesRetired, "../../site/json/foundation/committees-retired.json", sort_keys=True, indent=0)
 
 print("All done")

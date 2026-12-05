@@ -14,6 +14,7 @@ Updates:
 import json
 import sys
 import requests
+from jsonutils import write_json
 from html.parser import HTMLParser
 
 repos = {}
@@ -67,9 +68,7 @@ def main():
         sys.exit("repositories.json not updated: one or more downloads failed")
 
     print("Writing json/foundation/repositories.json...")
-    with open("../../site/json/foundation/repositories.json", "w", encoding='utf-8') as f:
-        json.dump(repos, f, sort_keys=True, indent=0)
-        f.close()
+    write_json(repos, "../../site/json/foundation/repositories.json", sort_keys=True, indent=0)
 
     print("All done!")
 

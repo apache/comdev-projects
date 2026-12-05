@@ -257,3 +257,15 @@ def test_main_dry_run_writes_nothing(site, monkeypatch):
 def test_main_warns_when_entry_has_no_name(site, monkeypatch):
     _, _, report = run_main(site, {'foo': {'pmc': 'foo'}}, monkeypatch)
     assert 'foo: no name' in report['warnings']
+
+
+def test_main_second_run_rewrites_nothing(site, monkeypatch):
+    import os
+    run_main(site, CATALOG, monkeypatch)
+    files = [site / 'site' / 'json' / 'projects' / 'foo.json',
+             site / 'site' / 'json' / 'foundation' / 'projects.json',
+             site / 'site' / 'json' / 'foundation' / 'releases.json']
+    for f in files:
+        os.utime(f, (1000, 1000))
+    run_main(site, CATALOG, monkeypatch)
+    assert [os.path.getmtime(f) for f in files] == [1000, 1000, 1000]

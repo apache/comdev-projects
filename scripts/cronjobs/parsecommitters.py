@@ -27,6 +27,7 @@ import errtee # pylint: disable=unused-import
 import sys
 import json
 from urlutils import UrlCache
+from jsonutils import write_json
 
 uc = UrlCache(interval=0)
 
@@ -92,21 +93,15 @@ for p in people:
 
 # Use utf-8 encoding for the file contents
 print("Writing people.json")
-with open("../../site/json/foundation/people.json", "w", encoding='utf-8') as f:
-    json.dump(people, f, sort_keys=True, indent=0, ensure_ascii=False)
-    f.close()
+write_json(people, "../../site/json/foundation/people.json", sort_keys=True, indent=0, ensure_ascii=False)
 
 print("Writing people_name.json")
-with open("../../site/json/foundation/people_name.json", "w", encoding='utf-8') as f:
-    json.dump(people_name, f, sort_keys=True, indent=0, ensure_ascii=False)
-    f.close()
+write_json(people_name, "../../site/json/foundation/people_name.json", sort_keys=True, indent=0, ensure_ascii=False)
 
 print("Writing groups.json")
 for g in groups:
     groups[g] = sorted(groups[g])
-with open("../../site/json/foundation/groups.json", "w", encoding='utf-8') as f:
-    json.dump(groups, f, sort_keys=True, indent=0, ensure_ascii=False)
-    f.close()
+write_json(groups, "../../site/json/foundation/groups.json", sort_keys=True, indent=0, ensure_ascii=False)
 
 from datetime import datetime
 accounts = {} # key: yyyy-mm value: number of accounts created
@@ -134,8 +129,7 @@ for p in ldappeople:
         accounts[firstKey] += 1
 
 print("writing accounts-evolution2.json")
-with open("../../site/json/foundation/accounts-evolution2.json", "w", encoding='utf-8') as f:
-    json.dump(accounts, f, sort_keys=True, indent=0, ensure_ascii=False)
+write_json(accounts, "../../site/json/foundation/accounts-evolution2.json", sort_keys=True, indent=0, ensure_ascii=False)
 ###### Test of alternate account evolution counting - end #####
 
 print("All done!")
