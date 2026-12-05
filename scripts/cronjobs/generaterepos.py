@@ -12,6 +12,7 @@ Updates:
 """
 
 import json
+import sys
 import requests
 from html.parser import HTMLParser
 
@@ -34,6 +35,8 @@ class SVNRepoParser(HTMLParser):
 
 
 def main():
+    failed = False
+
     # Parse svn repos
     try:
         svnResponse = requests.get("https://svn.apache.org/repos/asf/", timeout=120)
@@ -41,8 +44,9 @@ def main():
 
         parser = SVNRepoParser()
         parser.feed(svnResponse.content.decode("utf-8"))
-    except requests.exceptions.RequestException as e:  # This is the correct syntax
-        print("ERROR: Unable to retrieve svn repos: %s", e)
+    except requests.exceptions.RequestException as e:
+        print("ERROR: Unable to retrieve svn repos: %s" % e, file=sys.stderr)
+        failed = True
 
 
     # Parse git repos
@@ -54,8 +58,13 @@ def main():
         for committee in gitData['projects']:
             for repo in gitData['projects'][committee]['repositories']:
                 repos[repo] = 'https://gitbox.apache.org/repos/asf/' + repo + '.git'
-    except requests.exceptions.RequestException as e:  # This is the correct syntax
-        print("ERROR: Unable to retrieve git repos: %s", e)
+    except requests.exceptions.RequestException as e:
+        print("ERROR: Unable to retrieve git repos: %s" % e, file=sys.stderr)
+        failed = True
+
+    if failed:
+        # Keep the previous repositories.json rather than publish a partial list
+        sys.exit("repositories.json not updated: one or more downloads failed")
 
     print("Writing json/foundation/repositories.json...")
     with open("../../site/json/foundation/repositories.json", "w", encoding='utf-8') as f:
