@@ -66,3 +66,24 @@ Run a local version of the site with:
 
 `cd site && python3 -m http.server 8000`
 
+## Running the tests
+
+The tests need no network access and do not touch `site/json` or
+`data/cache`. They use fakes for downloads and a temporary copy of the
+directory layout. From the top of the checkout:
+
+    uv run --with pytest --with requests pytest tests -q
+
+or, with pytest and requests already installed:
+
+    python3 -m pytest tests -q
+
+## Generated JSON files
+
+The cronjob scripts write JSON through `write_json()` in
+`scripts/cronjobs/jsonutils.py`. It writes to a temporary file and renames
+it over the target, so a failed run cannot leave a half-written file. It
+also leaves a file untouched when the content has not changed, so the
+nightly SVN commit contains only real changes, and a file's modification
+time shows when its content last changed. `chooser.json` ignores its
+`generated` timestamp for this comparison.

@@ -19,7 +19,8 @@ Layout of comdev/projects.apache.org:
           Utilities:
             python3logger.sh     - wrapper that logs script output
             svnadd.sh            - SVN-adds new JSON files before nightly commit
-            jsonutils.py         - shared JSON helpers
+            jsonutils.py         - shared JSON helpers; write_json() writes atomically
+                                   and skips files whose content has not changed
             urlutils.py          - shared URL fetch helpers
             errtee.py            - error logging helper
             sendmail.py          - email notification helper
@@ -48,6 +49,11 @@ Layout of comdev/projects.apache.org:
 
 /data/cache/:
         - Cached data from external sources
+
+/tests/:
+        - pytest suite for the cronjob scripts (no network access needed).
+          Run from the top of the checkout:
+            uv run --with pytest --with requests pytest tests -q
 
 /failures/:
         - (currently empty) Placeholder for failed cronjob output

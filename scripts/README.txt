@@ -66,3 +66,16 @@ various sources:
   Run after parsecatalog.py. Keeps one entry per committee (podlings separately).
   in: site/json/foundation/{projects,committees,podlings,releases,groups}.json
   out: site/json/foundation/chooser.json
+
+2. shared helpers (cronjobs/)
+
+- jsonutils.py: write_json(obj, path, ignore_keys=(), **json_args) writes JSON via a
+  temporary file and a rename, and does nothing when the file already holds the
+  same content. All cronjobs that write JSON use it, so a failed run cannot leave
+  a partial file and the nightly SVN commit only contains real changes.
+  ignore_keys lists top-level keys (e.g. 'generated') left out of the comparison.
+- urlutils.py: URL fetch helpers with an If-Modified-Since cache (UrlCache).
+
+3. tests
+
+Tests for all of the above are in /tests. See the top-level README.md.
