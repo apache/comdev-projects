@@ -4,6 +4,7 @@ import json
 import os
 import runpy
 import sys
+import time
 from os.path import abspath, dirname, join
 
 import pytest
@@ -55,3 +56,11 @@ class FakeResp(io.BytesIO):
 
     def getcode(self):
         return self._code
+
+
+@pytest.fixture(autouse=True)
+def sleeps(monkeypatch):
+    """Never really sleep in tests. Returns the list of requested waits."""
+    waits = []
+    monkeypatch.setattr(time, 'sleep', waits.append)
+    return waits

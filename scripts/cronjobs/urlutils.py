@@ -12,13 +12,15 @@ import errno
 # Allow for Python2/3 differences
 try:
     from urllib.request import urlopen, Request
-    from urllib.error import HTTPError
+    from urllib.error import HTTPError, URLError
     from urllib.parse import urlparse
+    from http.client import HTTPException
     _PY3 = True
 except ImportError:
     from urllib2 import urlopen, Request
-    from urllib2 import HTTPError
+    from urllib2 import HTTPError, URLError
     from urlparse import urlparse
+    from httplib import HTTPException
     from io import open # needed for encoding
     _PY3 = False
 
@@ -29,6 +31,73 @@ import calendar
 _HTTP_TIME_FORMAT = '%a, %d %b %Y %H:%M:%S GMT'
 
 URL_TIMEOUT = 60.0 # timeout for URL requests (may need tweaking)
+
+# Retry settings for downloads. The jobs run unattended overnight, so a long
+# total wait (10+20+40+80+160 = 310 seconds) is fine and much better than
+# giving up and publishing stale data.
+RETRY_STATUS = frozenset([429, 500, 502, 503, 504]) # HTTP codes worth retrying
+RETRIES = 5 # retries after the first attempt
+BACKOFF = 10.0 # seconds before the first retry; doubles each time
+MAX_WAIT = 300.0 # never wait longer than this, even if Retry-After says so
+
+# Errors that mean "the network or server had a problem" (as opposed to a bug).
+# HTTPError, URLError, timeouts and connection errors are all OSError.
+NETWORK_ERRORS = (OSError, HTTPException)
+
+def is_transient(err):
+    """
+    Is this error worth retrying?
+    True for timeouts, dropped connections and HTTP 429/5xx.
+    False for other HTTP errors (404, 304, ...) and for anything that is not a network error.
+    """
+    if isinstance(err, HTTPError):
+        return err.code in RETRY_STATUS
+    return isinstance(err, NETWORK_ERRORS)
+
+def _retry_after(err):
+    """Seconds requested by a Retry-After header (numeric form only), or None"""
+    try:
+        value = err.headers.get('Retry-After')
+        return float(value) if value is not None else None
+    except (AttributeError, TypeError, ValueError):
+        return None
+
+def with_retries(fn, retries=None, delay=None, transient=is_transient, label=''):
+    """
+        Call fn() and return its result, retrying if it raises a transient error.
+
+        Waits delay, 2*delay, 4*delay ... seconds between attempts (or the
+        server's Retry-After, if it sent one). The last error is re-raised
+        when the attempts are used up. Errors that are not transient are
+        raised immediately.
+
+        @param fn: function taking no arguments (it should do the whole
+            download, including reading the body, so a dropped connection is retried)
+        @param retries: number of retries after the first attempt (default RETRIES)
+        @param delay: seconds before the first retry (default BACKOFF)
+        @param transient: function(exception) -> bool (default is_transient)
+        @param label: text for the log message, usually the URL
+    """
+    if retries is None:
+        retries = RETRIES
+    if delay is None:
+        delay = BACKOFF
+    attempt = 0
+    while True:
+        try:
+            return fn()
+        except Exception as err: # pylint: disable=broad-except
+            # (re-raised below unless it is a transient error)
+            if attempt >= retries or not transient(err):
+                raise
+            wait = _retry_after(err)
+            if wait is None:
+                wait = delay * (2 ** attempt)
+            wait = min(wait, MAX_WAIT)
+            attempt += 1
+            print("WARN: %s %s: %s; retry %d of %d in %g seconds" %
+                  (label or 'request', type(err).__name__, err, attempt, retries, wait))
+            time.sleep(wait)
 
 # Allow callers to check HTTP code from Python2 and 3
 def isHTTPNotFound(e):
@@ -77,7 +146,7 @@ def getIfNewer(url, sinceTime=None, encoding=None, errors=None, silent=False, de
     try:
         if not silent: print("%s %s" % (url, headers))
         req = Request(url, headers=headers, method=method)
-        resp = urlopen(req, timeout=URL_TIMEOUT)
+        resp = with_retries(lambda: urlopen(req, timeout=URL_TIMEOUT), label=url)
         # Debug - detect why json sometimes returned as HTML but no error code
         if debug and not silent: print("STATUS %s" % resp.getcode()) # Works for Py2/3
         if debug and not silent: print(resp.headers)
@@ -116,7 +185,7 @@ def URLexists(url):
     try:
         getIfNewer(url, method='HEAD', silent=True)
         return True
-    except Exception: # narrow this
+    except (NETWORK_ERRORS + (ValueError,)): # ValueError: malformed URL
         return False
 
 def findRelPath(relpath):

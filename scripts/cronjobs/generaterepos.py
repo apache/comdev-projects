@@ -15,6 +15,7 @@ import json
 import sys
 import requests
 from jsonutils import write_json
+from urlutils import RETRY_STATUS, with_retries
 from html.parser import HTMLParser
 
 repos = {}
@@ -35,13 +36,28 @@ class SVNRepoParser(HTMLParser):
             repos[committee + '-svn'] = 'https://svn.apache.org/repos/asf/' + committee + '/'
 
 
+def _transient(err):
+    """requests errors worth retrying: timeouts, connection errors, HTTP 429/5xx"""
+    if isinstance(err, requests.exceptions.HTTPError):
+        return err.response is not None and err.response.status_code in RETRY_STATUS
+    return isinstance(err, (requests.exceptions.ConnectionError, requests.exceptions.Timeout))
+
+
+def fetch(url):
+    """GET url, retrying transient failures. Raises requests.exceptions.RequestException."""
+    def get():
+        response = requests.get(url, timeout=120)
+        response.raise_for_status()
+        return response
+    return with_retries(get, transient=_transient, label=url)
+
+
 def main():
     failed = False
 
     # Parse svn repos
     try:
-        svnResponse = requests.get("https://svn.apache.org/repos/asf/", timeout=120)
-        svnResponse.raise_for_status()
+        svnResponse = fetch("https://svn.apache.org/repos/asf/")
 
         parser = SVNRepoParser()
         parser.feed(svnResponse.content.decode("utf-8"))
@@ -52,8 +68,7 @@ def main():
 
     # Parse git repos
     try:
-        gitResponse = requests.get("https://gitbox.apache.org/repositories.json", timeout=120)
-        gitResponse.raise_for_status()
+        gitResponse = fetch("https://gitbox.apache.org/repositories.json")
         gitData = json.loads(gitResponse.content.decode("utf-8"))
 
         for committee in gitData['projects']:

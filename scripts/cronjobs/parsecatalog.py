@@ -38,6 +38,7 @@ from collections import defaultdict
 from os.path import dirname, join, realpath
 
 from jsonutils import write_json
+from urlutils import NETWORK_ERRORS, is_transient, with_retries
 
 CATALOG_URL = 'https://release-catalog.apache.org/project_releases.json'
 # Podlings are in a separate file, keyed by podling id
@@ -76,16 +77,22 @@ def fetch_catalog(local_file=None, url=CATALOG_URL, cache=CACHE, minimum=100, re
     """
     if local_file:
         return load_json(local_file)
-    try:
+    def download():
         req = urllib.request.Request(url, headers={'User-Agent': 'projects.apache.org'})
         with urllib.request.urlopen(req, timeout=120) as r:
             data = json.loads(r.read().decode('utf-8'))
         if not isinstance(data, dict) or len(data) < minimum:
             raise ValueError('catalog looks truncated (%d entries)' % len(data or {}))
+        return data
+
+    try:
+        # a truncated or garbled download (ValueError) is retried as well
+        data = with_retries(download, label=url,
+                            transient=lambda e: is_transient(e) or isinstance(e, ValueError))
         os.makedirs(dirname(cache), exist_ok=True)
         write_json(data, cache)
         return data
-    except Exception as e:  # network trouble: keep yesterday's data rather than blanking the site
+    except (NETWORK_ERRORS + (ValueError,)) as e:  # network trouble: keep yesterday's data rather than blanking the site
         print('WARN: could not fetch %s (%s); using cached copy' % (url, e))
         data = load_json(cache)
         if data is None:

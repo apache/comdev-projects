@@ -125,7 +125,7 @@ for loc in xmldoc.getElementsByTagName('location') :
         pmcs[committeeId] = pmcjson
 
     except Exception as err:
-        printMail("ERROR: %s processing %s" % (err, url))
+        printMail("ERROR: %s: %s processing %s" % (type(err).__name__, err, url))
 
 committeeCount = 0
 committeesList = []

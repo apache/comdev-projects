@@ -75,6 +75,9 @@ various sources:
   a partial file and the nightly SVN commit only contains real changes.
   ignore_keys lists top-level keys (e.g. 'generated') left out of the comparison.
 - urlutils.py: URL fetch helpers with an If-Modified-Since cache (UrlCache).
+  Downloads are retried on timeouts, dropped connections and HTTP 429/5xx, waiting
+  10, 20, 40, 80 and 160 seconds (or the server's Retry-After). 404 and other client
+  errors are not retried. See with_retries() and is_transient().
 
 3. tests
 
