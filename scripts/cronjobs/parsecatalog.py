@@ -68,27 +68,30 @@ def load_json(path, default=None):
         return default
 
 
-def fetch_catalog(local_file=None, url=CATALOG_URL, cache=CACHE, minimum=100):
-    """Return the catalog dict. Falls back to the last good cached copy."""
+def fetch_catalog(local_file=None, url=CATALOG_URL, cache=CACHE, minimum=100, required=True):
+    """Return the catalog dict. Falls back to the last good cached copy.
+
+    If the download fails and there is no cached copy, exit with an error when
+    `required` is true, otherwise return an empty dict.
+    """
     if local_file:
         return load_json(local_file)
-    CATALOG_URL, CACHE = url, cache  # noqa: N806 (shadow the module names below)
     try:
-        req = urllib.request.Request(CATALOG_URL, headers={'User-Agent': 'projects.apache.org'})
+        req = urllib.request.Request(url, headers={'User-Agent': 'projects.apache.org'})
         with urllib.request.urlopen(req, timeout=120) as r:
             data = json.loads(r.read().decode('utf-8'))
         if not isinstance(data, dict) or len(data) < minimum:
             raise ValueError('catalog looks truncated (%d entries)' % len(data or {}))
-        os.makedirs(dirname(CACHE), exist_ok=True)
-        write_json(data, CACHE)
+        os.makedirs(dirname(cache), exist_ok=True)
+        write_json(data, cache)
         return data
     except Exception as e:  # network trouble: keep yesterday's data rather than blanking the site
-        print('WARN: could not fetch %s (%s); using cached copy' % (CATALOG_URL, e))
-        data = load_json(CACHE)
+        print('WARN: could not fetch %s (%s); using cached copy' % (url, e))
+        data = load_json(cache)
         if data is None:
-            if url != globals()['CATALOG_URL']:
-                return {}        # podling file is optional
-            sys.exit('ERROR: no catalog and no cached copy')
+            if required:
+                sys.exit('ERROR: no catalog and no cached copy of %s' % url)
+            return {}
         return data
 
 
@@ -125,7 +128,7 @@ def main():
     # Current podlings come from the podling catalog, as incubator-<id>
     # (graduated/retired podlings are in it too; those are skipped)
     podlings = load_json(join(FOUNDATION, 'podlings.json'), {}) or {}
-    podling_catalog = {} if args.file else fetch_catalog(url=PODLING_CATALOG_URL, cache=PODLING_CACHE, minimum=5)
+    podling_catalog = {} if args.file else fetch_catalog(url=PODLING_CATALOG_URL, cache=PODLING_CACHE, minimum=5, required=False)
     for pid, entry in (podling_catalog or {}).items():
         if pid in podlings and isinstance(entry, dict):
             entry = dict(entry, pmc='incubator')

@@ -114,6 +114,26 @@ def test_fetch_catalog_no_cache_exits(tmp_path, monkeypatch):
         pc.fetch_catalog(url=pc.CATALOG_URL, cache=str(tmp_path / 'none.json'))
 
 
+def test_fetch_catalog_optional_without_cache_returns_empty(tmp_path, monkeypatch):
+    def boom(req, timeout=0):
+        raise OSError('down')
+    monkeypatch.setattr(urllib.request, 'urlopen', boom)
+    assert pc.fetch_catalog(url='http://x', cache=str(tmp_path / 'none.json'), required=False) == {}
+
+
+def test_fetch_catalog_uses_the_url_it_is_given(tmp_path, monkeypatch):
+    seen = []
+
+    def fake(req, timeout=0):
+        seen.append(req.full_url)
+        return FakeResponse(json.dumps(big_catalog()).encode())
+    monkeypatch.setattr(urllib.request, 'urlopen', fake)
+    pc.fetch_catalog(url='http://example.org/a.json', cache=str(tmp_path / 'c.json'))
+    pc.fetch_catalog(url='http://example.org/b.json', cache=str(tmp_path / 'd.json'))
+    assert seen == ['http://example.org/a.json', 'http://example.org/b.json']
+    assert pc.CATALOG_URL == 'https://release-catalog.apache.org/project_releases.json'
+
+
 # ---- main(): whole transformation ---------------------------------------
 
 @pytest.fixture
@@ -219,7 +239,7 @@ def test_main_podling_added(site, monkeypatch):
     found = site / 'site' / 'json' / 'foundation'
     write(found / 'podlings.json', {'pod': {'description': 'A  podling\n desc', 'homepage': 'http://pod'}})
     monkeypatch.setattr(pc, 'fetch_catalog',
-                        lambda local_file=None, url=None, cache=None, minimum=100:
+                        lambda local_file=None, url=None, cache=None, minimum=100, required=True:
                         {'pod': {'name': 'Apache Pod'}} if url == pc.PODLING_CATALOG_URL else dict(CATALOG))
     monkeypatch.setattr(sys, 'argv', ['parsecatalog.py'])
     pc.main()
