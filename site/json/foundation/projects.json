@@ -35264,6 +35264,11 @@
 "pmc": "datafusion",
 "release": [
 {
+"created": "2026-12-04",
+"name": "Apache DataFusion Java",
+"revision": "56.0.0"
+},
+{
 "created": "2026-05-28",
 "name": "Apache DataFusion Java",
 "revision": "0.1.0"
@@ -36413,6 +36418,11 @@
 "name": "Apache DataSketches Rust",
 "pmc": "datasketches",
 "release": [
+{
+"created": "2026-12-04",
+"name": "Apache DataSketches Rust",
+"revision": "0.7.1"
+},
 {
 "created": "2026-11-19",
 "name": "Apache DataSketches Rust",
@@ -39633,6 +39643,11 @@
 "name": "Apache Doris Flink Connector",
 "pmc": "doris",
 "release": [
+{
+"created": "2026-12-04",
+"name": "Apache Doris Flink Connector",
+"revision": "26.4.1"
+},
 {
 "created": "2026-09-21",
 "name": "Apache Doris Flink Connector",
@@ -77238,12 +77253,16 @@
 "status": "active"
 },
 "logging-flume-http": {
+"bug-database": "https://github.com/apache/logging-flume-http/issues",
 "category": [
 "big-data"
 ],
 "created": "2026-12-03",
-"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store",
+"description": "Apache Flume HTTP provides the components that let Flume agents exchange events over HTTP:\nthe HTTP source accepts events over HTTP or HTTPS, with pluggable JSON and BLOB request handlers,\nand the HTTP sink forwards events to an HTTP endpoint.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/http/download.html",
+"homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -77255,6 +77274,10 @@
 "programming-language": [
 "Java"
 ],
+"repository": [
+"https://github.com/apache/logging-flume-http.git"
+],
+"shortdesc": "Apache Flume HTTP provides the HTTP source and the HTTP sink for Apache Flume.",
 "source": "release-catalog",
 "status": "active"
 },
@@ -77264,7 +77287,7 @@
 "big-data"
 ],
 "created": "2026-12-03",
-"description": "Apache Flume JDBC provides a channel that stores events in a relational database through JDBC, so that they\nsurvive restarts of the Flume agent. Embedded Apache Derby and MySQL databases are supported.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"description": "Apache Flume JDBC provides a channel that stores events in a relational database through JDBC, so that they\nsurvive restarts of the Flume agent. Embedded Apache Derby databases are supported.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
 "download-page": "https://flume.apache.org/2.x/jdbc/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
@@ -77288,12 +77311,16 @@
 "status": "active"
 },
 "logging-flume-jms": {
+"bug-database": "https://github.com/apache/logging-flume-jms/issues",
 "category": [
 "big-data"
 ],
 "created": "2026-12-03",
-"description": "Apache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and moving large amounts of log data from many different sources to a centralized data store",
+"description": "Apache Flume JMS provides a source that consumes messages from the queues and topics of a JMS provider,\nincluding durable topic subscriptions,\nand converts them into Flume events through a pluggable converter.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
+"download-page": "https://flume.apache.org/2.x/jms/download.html",
+"homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://flume.apache.org/mailinglists.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -77305,6 +77332,10 @@
 "programming-language": [
 "Java"
 ],
+"repository": [
+"https://github.com/apache/logging-flume-jms.git"
+],
+"shortdesc": "Apache Flume JMS provides the JMS source for Apache Flume.",
 "source": "release-catalog",
 "status": "active"
 },
@@ -113440,6 +113471,11 @@
 "name": "Apache Ratis Thirdparty",
 "pmc": "ratis",
 "release": [
+{
+"created": "2026-10-31",
+"name": "Apache Ratis Thirdparty",
+"revision": "1.1.1"
+},
 {
 "created": "2026-07-14",
 "name": "Apache Ratis Thirdparty",
@@ -150676,6 +150712,11 @@
 "name": "Apache Velocity Engine",
 "pmc": "velocity",
 "release": [
+{
+"created": "2026-12-04",
+"name": "Apache Velocity Engine",
+"revision": "2.5"
+},
 {
 "created": "2024-10-21",
 "name": "Apache Velocity Engine",
