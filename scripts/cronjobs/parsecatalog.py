@@ -33,12 +33,11 @@ import json
 import os
 import re
 import sys
-import urllib.request
 from collections import defaultdict
 from os.path import dirname, join, realpath
 
 from jsonutils import write_json
-from urlutils import NETWORK_ERRORS, is_transient, with_retries
+from urlutils import NETWORK_ERRORS, fetch_json
 
 CATALOG_URL = 'https://release-catalog.apache.org/project_releases.json'
 # Podlings are in a separate file, keyed by podling id
@@ -77,18 +76,13 @@ def fetch_catalog(local_file=None, url=CATALOG_URL, cache=CACHE, minimum=100, re
     """
     if local_file:
         return load_json(local_file)
-    def download():
-        req = urllib.request.Request(url, headers={'User-Agent': 'projects.apache.org'})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            data = json.loads(r.read().decode('utf-8'))
+    def check(data):
         if not isinstance(data, dict) or len(data) < minimum:
             raise ValueError('catalog looks truncated (%d entries)' % len(data or {}))
-        return data
 
     try:
         # a truncated or garbled download (ValueError) is retried as well
-        data = with_retries(download, label=url,
-                            transient=lambda e: is_transient(e) or isinstance(e, ValueError))
+        data = fetch_json(url, check=check, timeout=120)
         os.makedirs(dirname(cache), exist_ok=True)
         write_json(data, cache)
         return data

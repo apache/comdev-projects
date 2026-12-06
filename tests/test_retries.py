@@ -238,7 +238,7 @@ def script_urlopen(monkeypatch, *results):
         if isinstance(r, Exception):
             raise r
         return FakeUrlResponse(r)
-    monkeypatch.setattr(urllib.request, 'urlopen', fake)
+    monkeypatch.setattr(uu, 'urlopen', fake)
     return calls
 
 
@@ -280,64 +280,73 @@ def test_fetch_catalog_does_not_hide_bugs(tmp_path, monkeypatch):
 
 # ---- generaterepos ----------------------------------------------------------
 
-def test_generaterepos_retries_server_errors(monkeypatch, sleeps):
-    requests = pytest.importorskip('requests')
-    import generaterepos as gr
-
-    class Resp:
-        def __init__(self, status):
-            self.status_code = status
-            self.content = b'ok'
-
-        def raise_for_status(self):
-            if self.status_code >= 400:
-                raise requests.exceptions.HTTPError('boom', response=self)
-
-    codes = [503, 429, 200]
-    seen = []
-
-    def get(url, timeout=None):
-        seen.append(url)
-        return Resp(codes.pop(0))
-    monkeypatch.setattr(requests, 'get', get)
-    assert gr.fetch('http://x').content == b'ok'
-    assert len(seen) == 3
+def test_fetch_retries_server_errors_and_returns_bytes(monkeypatch, sleeps):
+    calls = script_urlopen(monkeypatch, http_error(503), http_error(429), b'hello')
+    assert uu.fetch('http://x') == b'hello'
+    assert len(calls) == 3
     assert sleeps == [10, 20]
 
 
-def test_generaterepos_does_not_retry_404(monkeypatch, sleeps):
-    requests = pytest.importorskip('requests')
-    import generaterepos as gr
+def test_fetch_does_not_retry_404(monkeypatch, sleeps):
+    calls = script_urlopen(monkeypatch, http_error(404))
+    with pytest.raises(urllib.error.HTTPError):
+        uu.fetch('http://x')
+    assert len(calls) == 1
 
-    class Resp:
-        status_code = 404
 
-        def raise_for_status(self):
-            raise requests.exceptions.HTTPError('nf', response=self)
+def test_fetch_retries_a_dropped_connection_while_reading(monkeypatch, sleeps):
+    class Broken(FakeUrlResponse):
+        def read(self, *a):
+            raise IncompleteRead(b'part')
+    calls = []
+    results = [Broken(b''), FakeUrlResponse(b'whole')]
 
+    def fake(req, timeout=0):
+        calls.append(1)
+        return results.pop(0)
+    monkeypatch.setattr(uu, 'urlopen', fake)
+    assert uu.fetch('http://x') == b'whole'
+    assert len(calls) == 2
+
+
+def test_fetch_retries_when_parse_rejects_content(monkeypatch, sleeps):
+    def parse(data):
+        if data == b'bad':
+            raise ValueError('truncated')
+        return data.upper()
+    script_urlopen(monkeypatch, b'bad', b'good')
+    assert uu.fetch('http://x', parse=parse) == b'GOOD'
+
+
+def test_fetch_without_parse_does_not_retry_value_errors(monkeypatch, sleeps):
+    # no parse function: a ValueError can only come from a bug, so do not retry it
+    def fake(req, timeout=0):
+        raise ValueError('bug')
+    monkeypatch.setattr(uu, 'urlopen', fake)
+    with pytest.raises(ValueError):
+        uu.fetch('http://x')
+
+
+def test_fetch_json_parses_and_checks(monkeypatch, sleeps):
+    def check(v):
+        if len(v) < 2:
+            raise ValueError('too small')
+    script_urlopen(monkeypatch, b'{"a": 1}', b'{"a": 1, "b": 2}')
+    assert uu.fetch_json('http://x', check=check) == {'a': 1, 'b': 2}
+
+
+def test_fetch_json_retries_garbled_json(monkeypatch, sleeps):
+    script_urlopen(monkeypatch, b'<html>proxy error</html>', b'{"ok": true}')
+    assert uu.fetch_json('http://x') == {'ok': True}
+
+
+def test_requests_send_a_user_agent(monkeypatch):
     seen = []
-    monkeypatch.setattr(requests, 'get', lambda url, timeout=None: seen.append(url) or Resp())
-    with pytest.raises(requests.exceptions.HTTPError):
-        gr.fetch('http://x')
-    assert len(seen) == 1
 
-
-def test_generaterepos_retries_connection_errors(monkeypatch, sleeps):
-    requests = pytest.importorskip('requests')
-    import generaterepos as gr
-
-    class Ok:
-        content = b'ok'
-
-        def raise_for_status(self):
-            pass
-
-    results = [requests.exceptions.ConnectionError('reset'), requests.exceptions.Timeout('slow'), Ok()]
-
-    def get(url, timeout=None):
-        r = results.pop(0)
-        if isinstance(r, Exception):
-            raise r
-        return r
-    monkeypatch.setattr(requests, 'get', get)
-    assert gr.fetch('http://x').content == b'ok'
+    def fake(req, timeout=0):
+        seen.append(req.get_header('User-agent'))
+        return FakeUrlResponse(b'{}')
+    monkeypatch.setattr(uu, 'urlopen', fake)
+    uu.fetch('http://x')
+    uu.getIfNewer('http://x', silent=True)
+    assert seen == ['projects.apache.org', 'projects.apache.org']

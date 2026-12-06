@@ -1,11 +1,12 @@
 """Tests for scripts/cronjobs/parsecatalog.py. No network access."""
 import json
 import sys
-import urllib.request
 
 import pytest
 
 import parsecatalog as pc
+import urlutils as uu
+from conftest import FakeResp
 
 
 def write(path, obj):
@@ -54,18 +55,11 @@ def test_load_json_ok(tmp_path):
 
 # ---- fetch_catalog -------------------------------------------------------
 
-class FakeResponse:
+class FakeResponse(FakeResp):
+    """A urlopen() result: readable, closable, and usable in a with block."""
+
     def __init__(self, body):
-        self.body = body
-
-    def read(self):
-        return self.body
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *a):
-        return False
+        super().__init__(body)
 
 
 def big_catalog(n=150):
@@ -80,7 +74,7 @@ def test_fetch_catalog_local_file(tmp_path):
 
 def test_fetch_catalog_success_writes_cache(tmp_path, monkeypatch):
     data = big_catalog()
-    monkeypatch.setattr(urllib.request, 'urlopen',
+    monkeypatch.setattr(uu, 'urlopen',
                         lambda req, timeout=0: FakeResponse(json.dumps(data).encode()))
     cache = tmp_path / 'sub' / 'cache.json'
     assert pc.fetch_catalog(url='http://x', cache=str(cache)) == data
@@ -90,14 +84,14 @@ def test_fetch_catalog_success_writes_cache(tmp_path, monkeypatch):
 def test_fetch_catalog_network_error_uses_cache(tmp_path, monkeypatch):
     def boom(req, timeout=0):
         raise OSError('down')
-    monkeypatch.setattr(urllib.request, 'urlopen', boom)
+    monkeypatch.setattr(uu, 'urlopen', boom)
     cache = tmp_path / 'cache.json'
     write(cache, {'old': {}})
     assert pc.fetch_catalog(url='http://x', cache=str(cache)) == {'old': {}}
 
 
 def test_fetch_catalog_truncated_response_uses_cache(tmp_path, monkeypatch):
-    monkeypatch.setattr(urllib.request, 'urlopen',
+    monkeypatch.setattr(uu, 'urlopen',
                         lambda req, timeout=0: FakeResponse(b'{"a": {}}'))
     cache = tmp_path / 'cache.json'
     write(cache, {'old': {}})
@@ -109,7 +103,7 @@ def test_fetch_catalog_truncated_response_uses_cache(tmp_path, monkeypatch):
 def test_fetch_catalog_no_cache_exits(tmp_path, monkeypatch):
     def boom(req, timeout=0):
         raise OSError('down')
-    monkeypatch.setattr(urllib.request, 'urlopen', boom)
+    monkeypatch.setattr(uu, 'urlopen', boom)
     with pytest.raises(SystemExit):
         pc.fetch_catalog(url=pc.CATALOG_URL, cache=str(tmp_path / 'none.json'))
 
@@ -117,7 +111,7 @@ def test_fetch_catalog_no_cache_exits(tmp_path, monkeypatch):
 def test_fetch_catalog_optional_without_cache_returns_empty(tmp_path, monkeypatch):
     def boom(req, timeout=0):
         raise OSError('down')
-    monkeypatch.setattr(urllib.request, 'urlopen', boom)
+    monkeypatch.setattr(uu, 'urlopen', boom)
     assert pc.fetch_catalog(url='http://x', cache=str(tmp_path / 'none.json'), required=False) == {}
 
 
@@ -127,7 +121,7 @@ def test_fetch_catalog_uses_the_url_it_is_given(tmp_path, monkeypatch):
     def fake(req, timeout=0):
         seen.append(req.full_url)
         return FakeResponse(json.dumps(big_catalog()).encode())
-    monkeypatch.setattr(urllib.request, 'urlopen', fake)
+    monkeypatch.setattr(uu, 'urlopen', fake)
     pc.fetch_catalog(url='http://example.org/a.json', cache=str(tmp_path / 'c.json'))
     pc.fetch_catalog(url='http://example.org/b.json', cache=str(tmp_path / 'd.json'))
     assert seen == ['http://example.org/a.json', 'http://example.org/b.json']

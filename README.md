@@ -72,9 +72,9 @@ The tests need no network access and do not touch `site/json` or
 `data/cache`. They use fakes for downloads and a temporary copy of the
 directory layout. From the top of the checkout:
 
-    uv run --with pytest --with requests pytest tests -q
+    uv run --with pytest pytest tests -q
 
-or, with pytest and requests already installed:
+or, with pytest already installed:
 
     python3 -m pytest tests -q
 

@@ -7,11 +7,11 @@ module into a temporary tree and imports it from there.
 import importlib.util
 import json
 import shutil
-import urllib.request
 from os.path import join
 
 import pytest
 
+import urlutils as uu
 from conftest import FakeResp, TRUNK
 
 DATA = {'committees': {
@@ -32,8 +32,8 @@ def ci(tmp_path, monkeypatch):
     dest = tmp_path / 'scripts' / 'committee_info.py'
     shutil.copy(join(TRUNK, 'scripts', 'committee_info.py'), dest)
     body = json.dumps(DATA).encode()
-    monkeypatch.setattr(urllib.request, 'urlopen',
-                        lambda req: FakeResp(body, {'Last-Modified': 'Thu, 15 Nov 2012 16:38:51 GMT'}))
+    monkeypatch.setattr(uu, 'urlopen',
+                        lambda req, timeout=None: FakeResp(body, {'Last-Modified': 'Thu, 15 Nov 2012 16:38:51 GMT'}))
     spec = importlib.util.spec_from_file_location('committee_info_under_test', dest)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
@@ -75,3 +75,25 @@ def test_pmcdates(ci):
     assert d['foo']['roster']['alice'] == ['Alice A', 1267401600]
     assert 'board' not in d
     assert d['Perl']['pmc'] == [None, 0]
+
+
+def test_download_is_retried(tmp_path, monkeypatch, sleeps):
+    import urllib.error
+    (tmp_path / 'scripts').mkdir()
+    (tmp_path / 'data' / 'cache').mkdir(parents=True)
+    dest = tmp_path / 'scripts' / 'committee_info.py'
+    shutil.copy(join(TRUNK, 'scripts', 'committee_info.py'), dest)
+    body = json.dumps(DATA).encode()
+    results = [urllib.error.HTTPError('u', 503, 'busy', None, None), FakeResp(body, {})]
+
+    def fake(req, timeout=None):
+        r = results.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return r
+    monkeypatch.setattr(uu, 'urlopen', fake)
+    spec = importlib.util.spec_from_file_location('committee_info_retry_test', dest)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.cidata == DATA
+    assert sleeps == [10]

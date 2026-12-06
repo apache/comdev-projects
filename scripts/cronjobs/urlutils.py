@@ -3,6 +3,7 @@
    Works with Python2 and Python3
 """
 
+import json
 import os
 from os.path import join, getmtime, basename
 import shutil
@@ -31,6 +32,7 @@ import calendar
 _HTTP_TIME_FORMAT = '%a, %d %b %Y %H:%M:%S GMT'
 
 URL_TIMEOUT = 60.0 # timeout for URL requests (may need tweaking)
+USER_AGENT = 'projects.apache.org' # sent with every request
 
 # Retry settings for downloads. The jobs run unattended overnight, so a long
 # total wait (10+20+40+80+160 = 310 seconds) is fine and much better than
@@ -138,10 +140,9 @@ def getIfNewer(url, sinceTime=None, encoding=None, errors=None, silent=False, de
          'None' if the URL is not newer
         @raise urllib.error.HTTPError: if URL not found or other error
     """
+    headers = {"User-Agent": USER_AGENT}
     if sinceTime:
-        headers = {"If-Modified-Since" : sinceTime}
-    else:
-        headers = {}
+        headers["If-Modified-Since"] = sinceTime
     response = None
     try:
         if not silent: print("%s %s" % (url, headers))
@@ -176,6 +177,42 @@ def URLopen(url, sinceTime=None, encoding=None, errors=None, silent=True, debug=
     """
     _, response = getIfNewer(url, sinceTime=sinceTime, encoding=encoding, errors=errors, silent=silent, debug=debug, method=method)
     return response
+
+def fetch(url, parse=None, timeout=URL_TIMEOUT):
+    """
+        Download a URL completely, retrying transient failures (see with_retries).
+        The body is read inside the retry, so a dropped connection is retried too.
+
+        @param url: the url to fetch (required)
+        @param parse: optional function(bytes) -> value. If it raises ValueError
+            (truncated or garbled content) the download is retried as well.
+        @param timeout: seconds (default URL_TIMEOUT)
+        @return: the body as bytes, or parse(body) if parse was given
+        @raise: HTTPError, URLError etc. if the retries are used up, ValueError if parse keeps failing
+    """
+    def download():
+        resp = urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=timeout)
+        try:
+            data = resp.read()
+        finally:
+            resp.close()
+        return parse(data) if parse else data
+    return with_retries(download, label=url,
+                        transient=lambda e: is_transient(e) or (parse is not None and isinstance(e, ValueError)))
+
+def fetch_json(url, check=None, timeout=URL_TIMEOUT):
+    """
+        Download a URL and parse it as UTF-8 JSON, retrying transient failures.
+
+        @param check: optional function(value); raise ValueError to reject the content
+            (e.g. a truncated file). A rejected download is retried.
+    """
+    def parse(data):
+        value = json.loads(data.decode('utf-8'))
+        if check:
+            check(value)
+        return value
+    return fetch(url, parse=parse, timeout=timeout)
 
 def URLexists(url):
     """

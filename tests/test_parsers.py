@@ -9,11 +9,12 @@ import json
 import os
 import sys
 import types
+import urllib.error
 
 import pytest
 
 import urlutils
-from conftest import read_json, run_script, write_json
+from conftest import FakeResp, read_json, run_script, write_json
 
 FOUNDATION = 'site/json/foundation'
 
@@ -194,18 +195,6 @@ def test_parseprojects_stops_when_catalog_fails(tree, monkeypatch):
 
 # ---- generaterepos.py ----------------------------------------------------
 
-requests = pytest.importorskip('requests')
-
-
-class FakeHttp:
-    def __init__(self, content=b'', fail=False):
-        self.content, self.fail = content, fail
-
-    def raise_for_status(self):
-        if self.fail:
-            raise requests.exceptions.HTTPError('boom')
-
-
 @pytest.fixture
 def repos_mod(monkeypatch):
     import generaterepos
@@ -214,9 +203,13 @@ def repos_mod(monkeypatch):
 
 
 def fake_get(monkeypatch, svn, git):
-    def get(url, timeout=None):
-        return svn if 'svn.apache.org' in url else git
-    monkeypatch.setattr(requests, 'get', get)
+    """svn and git are bytes (served) or an Exception (raised)."""
+    def get(req, timeout=None):
+        r = svn if 'svn.apache.org' in req.full_url else git
+        if isinstance(r, Exception):
+            raise r
+        return FakeResp(r)
+    monkeypatch.setattr(urlutils, 'urlopen', get)
 
 
 SVN_HTML = b'<html><ul><li><a>abdera/</a></li><li><a>httpd/</a></li></ul></html>'
@@ -233,7 +226,7 @@ def test_svn_parser_collects_li_entries(repos_mod):
 
 
 def test_generaterepos_writes_svn_and_git(tree, repos_mod, monkeypatch):
-    fake_get(monkeypatch, FakeHttp(SVN_HTML), FakeHttp(GIT_JSON))
+    fake_get(monkeypatch, SVN_HTML, GIT_JSON)
     repos_mod.main()
     repos = out(tree, 'repositories.json')
     assert repos['foo-site'] == 'https://gitbox.apache.org/repos/asf/foo-site.git'
@@ -244,21 +237,21 @@ def test_generaterepos_writes_svn_and_git(tree, repos_mod, monkeypatch):
 def test_generaterepos_svn_failure_keeps_previous_file(tree, repos_mod, monkeypatch, capsys):
     path = tree / FOUNDATION / 'repositories.json'
     write_json(path, {'previous': 'kept'})
-    fake_get(monkeypatch, FakeHttp(fail=True), FakeHttp(GIT_JSON))
+    fake_get(monkeypatch, urllib.error.HTTPError('u', 404, 'boom', None, None), GIT_JSON)
     with pytest.raises(SystemExit):
         repos_mod.main()
     assert read_json(path) == {'previous': 'kept'}
-    assert 'Unable to retrieve svn repos: boom' in capsys.readouterr().err
+    assert 'Unable to retrieve svn repos: HTTP Error 404' in capsys.readouterr().err
 
 
 def test_generaterepos_git_failure_keeps_previous_file(tree, repos_mod, monkeypatch, capsys):
     path = tree / FOUNDATION / 'repositories.json'
     write_json(path, {'previous': 'kept'})
-    fake_get(monkeypatch, FakeHttp(SVN_HTML), FakeHttp(fail=True))
+    fake_get(monkeypatch, SVN_HTML, urllib.error.HTTPError('u', 404, 'boom', None, None))
     with pytest.raises(SystemExit):
         repos_mod.main()
     assert read_json(path) == {'previous': 'kept'}
-    assert 'Unable to retrieve git repos: boom' in capsys.readouterr().err
+    assert 'Unable to retrieve git repos: HTTP Error 404' in capsys.readouterr().err
 
 
 # ---- sendmail.py ---------------------------------------------------------

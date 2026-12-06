@@ -53,7 +53,7 @@ Layout of comdev/projects.apache.org:
 /tests/:
         - pytest suite for the cronjob scripts (no network access needed).
           Run from the top of the checkout:
-            uv run --with pytest --with requests pytest tests -q
+            uv run --with pytest pytest tests -q
 
 /failures/:
         - (currently empty) Placeholder for failed cronjob output

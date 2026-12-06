@@ -12,10 +12,8 @@ which is cached from https://whimsy.apache.org/public/committee-info.json
 import sys
 if sys.hexversion < 0x03000000:
     raise ImportError("This script requires Python 3")
-import os
 from os.path import dirname, abspath, join
 from inspect import getsourcefile
-import urllib.request
 import time
 import calendar
 import json
@@ -27,74 +25,22 @@ CACHE_DIR=join(COMDEV_HOME,'data','cache')
 URL='https://whimsy.apache.org/public/committee-info.json'
 NAME='committee-info.json'
 FILE=join(CACHE_DIR, NAME)
+
+# urlutils.py is in the cronjobs directory next to this one
+sys.path.insert(0, join(MYHOME, 'cronjobs'))
+from urlutils import UrlCache # pylint: disable=wrong-import-position
 print(FILE)
 INTERVAL=300 # code won't recheck for updated HTTP file until this number of seconds has elapsed
 
-# time format used in Last-Modified/If-Modified-Since HTTP headers
-HTTP_TIME_FORMAT = '%a, %d %b %Y %H:%M:%S GMT'
-
 cidata = {} # The data read from the file
 
-# get file mod date in suitable format for If-Modified-Since
-def mod_date(t):
-    return time.strftime(HTTP_TIME_FORMAT, time.gmtime(t))
-
-# get file mod_date
-def file_mtime(filename):
-    try:
-        t = os.path.getmtime(filename)
-    except FileNotFoundError:
-        t = -1 # distinguish from no modTime in http response
-    return t
-
-# download url as file if the cached copy is too old
-def get_url_if_newer(url, folder, name):
-    path=join(folder,name)
-    fileTime = file_mtime(path)
-    check = join(folder,".checked_"+name)
-    if fileTime >= 0:
-        checkTime = file_mtime(check)
-        now = time.time()
-        if checkTime > (now - INTERVAL):
-            print("Recently checked %d\n%d\n%d, skip check" % (INTERVAL, checkTime, now))
-            return
-        else:
-            print("Not recently checked\n%d\n%d" % (checkTime, now))
-    else:
-        print("Not found %s" % name)
-
-    sinceTime = mod_date(fileTime)
-    headers = {"If-Modified-Since" : sinceTime}
-
-    req = urllib.request.Request(url, headers=headers)
-    try:
-        response = urllib.request.urlopen(req)
-        lastMod = response.headers['Last-Modified']
-        lastModT = calendar.timegm(time.strptime(lastMod, HTTP_TIME_FORMAT))
-        outFile = path + ".tmp"
-        with open(outFile,'wb') as f:
-            f.write(response.read())
-            f.close()
-
-        # store the last mod time as the time of the file
-        os.utime(outFile, times=(lastModT, lastModT))
-        os.rename(outFile, path) # seems to preserve file mod time
-        print("Downloaded new version of %s " % path)
-    except urllib.error.HTTPError as err:
-        if not err.code == 304:
-            raise
-        else:
-            print("Cached copy of %s is up to date" % path)
-
-    with open(check,'a', encoding='utf-8'):
-        os.utime(check, None) # touch the marker file
-
 def update_cache():
+    """Download committee-info.json if the cached copy is out of date, then load it"""
     global cidata # Python defaults to creating a local variable
-    get_url_if_newer(URL, CACHE_DIR, NAME)
-    with open(FILE, "r", encoding='utf-8') as f:
-        cidata = json.loads(f.read())
-        f.close()
+    # UrlCache sends If-Modified-Since, retries transient failures and checks
+    # for updates at most once every INTERVAL seconds
+    with UrlCache(cachedir=CACHE_DIR, interval=INTERVAL).get(URL, NAME, encoding='utf-8') as f:
+        cidata = json.load(f)
 
 update_cache() # done when loading
 
