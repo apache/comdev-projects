@@ -4971,19 +4971,23 @@
 "status": "active"
 },
 "ant-antlibs-cyclonedx": {
+"bug-database": "https://issues.apache.org/bugzilla/buglist.cgi?product=Ant",
 "category": [
 "build-management"
 ],
 "created": "2026-09-25",
-"description": "Apache Ant is a Java-based build tool.",
+"description": "Provides support for the creation of CycloneDX SBOMs via Ant.",
+"download-page": "https://ant.apache.org/antlibs/bindownload.cgi",
+"homepage": "https://ant.apache.org/antlibs/cyclonedx/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://ant.apache.org/mail.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@ant.apache.org",
 "name": "Apache Ant PMC"
 }
 ],
-"name": "Apache CycloneDX Antlib",
+"name": "Apache CycloneDX Ant Library",
 "pmc": "ant",
 "programming-language": [
 "Java"
@@ -4991,10 +4995,11 @@
 "release": [
 {
 "created": "2026-09-25",
-"name": "Apache CycloneDX Antlib",
+"name": "Apache CycloneDX Ant Library",
 "revision": "0.2"
 }
 ],
+"shortdesc": "Ant Tasks for CycloneDX SBOMs",
 "source": "release-catalog",
 "status": "active"
 },
@@ -49550,6 +49555,16 @@
 ],
 "release": [
 {
+"created": "2026-12-01",
+"name": "Apache Flink",
+"revision": "2.3.1"
+},
+{
+"created": "2026-12-01",
+"name": "Apache Flink",
+"revision": "1.20.6"
+},
+{
 "created": "2026-06-14",
 "name": "Apache Flink",
 "revision": "2.3.0"
@@ -90008,6 +90023,11 @@
 ],
 "release": [
 {
+"created": "2026-12-05",
+"name": "Apache Maven Script Interpreter",
+"revision": "1.10"
+},
+{
 "created": "2026-09-26",
 "name": "Apache Maven Script Interpreter",
 "revision": "1.9"
@@ -123302,6 +123322,11 @@
 "name": "Apache Sling Engine",
 "pmc": "sling",
 "release": [
+{
+"created": "2026-12-05",
+"name": "Apache Sling Engine",
+"revision": "3.0.6"
+},
 {
 "created": "2026-10-09",
 "name": "Apache Sling Engine",
