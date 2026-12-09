@@ -3127,6 +3127,11 @@
 ],
 "release": [
 {
+"created": "2026-12-08",
+"name": "Apache Airflow Providers",
+"revision": "2026-12-01"
+},
+{
 "created": "2026-11-23",
 "name": "Apache Airflow Providers",
 "revision": "2026-11-18"
@@ -28126,6 +28131,11 @@
 "pmc": "commons",
 "release": [
 {
+"created": "2026-12-08",
+"name": "Apache Commons Parent",
+"revision": "108"
+},
+{
 "created": "2026-10-31",
 "name": "Apache Commons Parent",
 "revision": "107"
@@ -31788,6 +31798,11 @@
 "C"
 ],
 "release": [
+{
+"created": "2026-12-08",
+"name": "Apache CouchDB",
+"revision": "3.5.4"
+},
 {
 "created": "2026-10-10",
 "name": "Apache CouchDB",
@@ -53622,6 +53637,11 @@
 "pmc": "gluten",
 "release": [
 {
+"created": "2026-12-08",
+"name": "Apache Gluten",
+"revision": "1.8.0"
+},
+{
 "created": "2026-08-26",
 "name": "Apache Gluten",
 "revision": "1.7.0"
@@ -64981,9 +65001,11 @@
 "status": "active"
 },
 "incubator-maka": {
+"bug-database": "https://github.com/apache/maka/issues",
 "created": "2026-08-13",
-"description": "Maka is a local-first AI agent runtime and workspace. It records model messages, tool calls, tool results, permission decisions, and termination events in append-only logs.",
-"homepage": "https://maka.incubator.apache.org/",
+"description": "Apache Maka (Incubating) is a local-first agent workspace for the terminal and desktop. A background Rust Runtime Host owns model execution, sandboxing, permissions, and SQLite state, keeping an auditable record of every run, approval, and tool receipt.",
+"download-page": "https://maka.apache.org/en/downloads/",
+"homepage": "https://maka.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
 {
@@ -64993,6 +65015,10 @@
 ],
 "name": "Apache Maka",
 "pmc": "incubator",
+"programming-language": [
+"Rust",
+"Typescript"
+],
 "release": [
 {
 "created": "2026-10-30",
@@ -65005,6 +65031,10 @@
 "revision": "0.2.0-incubating"
 }
 ],
+"repository": [
+"https://github.com/apache/maka.git"
+],
+"shortdesc": "Local-first agent workspace for the terminal and desktop",
 "source": "release-catalog",
 "status": "active"
 },
@@ -70616,6 +70646,11 @@
 "pmc": "james",
 "release": [
 {
+"created": "2026-12-08",
+"name": "Apache James Jspf",
+"revision": "1.0.6"
+},
+{
 "created": "2024-07-16",
 "name": "Apache James Jspf",
 "revision": "1.0.5"
@@ -70895,6 +70930,11 @@
 "name": "Apache James Mime4J",
 "pmc": "james",
 "release": [
+{
+"created": "2026-12-08",
+"name": "Apache James Mime4J",
+"revision": "0.8.16"
+},
 {
 "created": "2026-09-10",
 "name": "Apache James Mime4J",
@@ -100681,6 +100721,11 @@
 "Rust"
 ],
 "release": [
+{
+"created": "2026-12-08",
+"name": "Apache OpenDAL",
+"revision": "0.60.0"
+},
 {
 "created": "2026-10-18",
 "name": "Apache OpenDAL",
@@ -140805,6 +140850,11 @@
 ],
 "release": [
 {
+"created": "2026-12-09",
+"name": "Apache Tika",
+"revision": "4.3.0"
+},
+{
 "created": "2026-11-23",
 "name": "Apache Tika",
 "revision": "3.4.0"
@@ -141940,6 +141990,16 @@
 "Java Server Pages"
 ],
 "release": [
+{
+"created": "2026-12-08",
+"name": "Apache Tomcat",
+"revision": "9.0.125"
+},
+{
+"created": "2026-12-08",
+"name": "Apache Tomcat",
+"revision": "11.0.30"
+},
 {
 "created": "2026-11-13",
 "name": "Apache Tomcat",
