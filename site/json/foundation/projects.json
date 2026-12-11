@@ -17371,6 +17371,16 @@
 "pmc": "camel",
 "release": [
 {
+"created": "2026-12-10",
+"name": "Apache Camel K",
+"revision": "2.11.1"
+},
+{
+"created": "2026-12-10",
+"name": "Apache Camel K",
+"revision": "2.12.0"
+},
+{
 "created": "2026-09-07",
 "name": "Apache Camel K",
 "revision": "2.9.3"
@@ -21238,6 +21248,11 @@
 "pmc": "cassandra",
 "release": [
 {
+"created": "2026-12-10",
+"name": "Apache Cassandra Analytics",
+"revision": "0.5.0"
+},
+{
 "created": "2026-05-07",
 "name": "Apache Cassandra Analytics",
 "revision": "0.4.0"
@@ -23058,6 +23073,11 @@
 "Python"
 ],
 "release": [
+{
+"created": "2026-12-10",
+"name": "Apache CloudStack",
+"revision": "4.22.2.0"
+},
 {
 "created": "2026-05-11",
 "name": "Apache CloudStack",
@@ -32739,6 +32759,21 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-10",
+"name": "Apache CXF",
+"revision": "3.6.14"
+},
+{
+"created": "2026-12-10",
+"name": "Apache CXF",
+"revision": "4.1.10"
+},
+{
+"created": "2026-12-10",
+"name": "Apache CXF",
+"revision": "4.2.5"
+},
 {
 "created": "2026-10-08",
 "name": "Apache CXF",
@@ -60419,6 +60454,11 @@
 ],
 "release": [
 {
+"created": "2026-12-10",
+"name": "Apache HttpComponents Client",
+"revision": "5.6.6"
+},
+{
 "created": "2026-10-22",
 "name": "Apache HttpComponents Client",
 "revision": "5.7-beta1"
@@ -61125,6 +61165,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-10",
+"name": "Apache HttpComponents Core",
+"revision": "5.5.1"
+},
 {
 "created": "2026-11-18",
 "name": "Apache HttpComponents Core",
@@ -64983,7 +65028,7 @@
 "incubator-maka": {
 "bug-database": "https://github.com/apache/maka/issues",
 "created": "2026-08-13",
-"description": "Apache Maka (Incubating) is a local-first agent workspace for the terminal and desktop. A background Rust Runtime Host owns model execution, sandboxing, permissions, and SQLite state, keeping an auditable record of every run, approval, and tool receipt.",
+"description": "Apache Maka (Incubating) is a local-first, high-performance agent workspace that keeps a complete record of everything it did.",
 "download-page": "https://maka.apache.org/en/downloads/",
 "homepage": "https://maka.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
@@ -65051,11 +65096,13 @@
 "status": "active"
 },
 "incubator-ossie": {
+"bug-database": "https://github.com/apache/ossie/issues",
 "created": "2026-06-19",
 "description": "Apache Ossie is an industry-wide specification effort to standardize how we exchange semantic metadata across analytics, AI and BI platforms, providing a vendor neutral, single source of truth for semantic data.",
 "download-page": "https://ossie.apache.org/downloads",
 "homepage": "https://ossie.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://ossie.apache.org/community/",
 "maintainer": [
 {
 "mbox": "mailto:dev@ossie.apache.org",
@@ -67783,8 +67830,10 @@
 "status": "retired"
 },
 "jackrabbit-filevault": {
+"bug-database": "https://issues.apache.org/jira/projects/JCRVLT",
 "category": [
 "database",
+"jcr",
 "library",
 "network-server",
 "xml"
@@ -67794,6 +67843,7 @@
 "download-page": "https://jackrabbit.apache.org/jcr/downloads.html#vlt",
 "homepage": "https://jackrabbit.apache.org/filevault/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://jackrabbit.apache.org/jcr/mailing-lists.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@jackrabbit.apache.org",
@@ -76286,6 +76336,11 @@
 "pmc": "kyuubi",
 "release": [
 {
+"created": "2026-12-10",
+"name": "Apache Kyuubi",
+"revision": "1.13.0"
+},
+{
 "created": "2026-07-21",
 "name": "Apache Kyuubi",
 "revision": "1.12.0"
@@ -82131,6 +82186,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-10",
+"name": "Apache Maven",
+"revision": "3.10.3"
+},
 {
 "created": "2026-11-22",
 "name": "Apache Maven",
@@ -89224,6 +89284,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-10",
+"name": "Apache Maven Resolver",
+"revision": "2.0.27"
+},
 {
 "created": "2026-11-22",
 "name": "Apache Maven Resolver",
