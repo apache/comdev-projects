@@ -9570,6 +9570,11 @@
 "pmc": "arrow",
 "release": [
 {
+"created": "2026-12-13",
+"name": "Apache Arrow Object Store Rs",
+"revision": "0.14.3"
+},
+{
 "created": "2026-09-15",
 "name": "Apache Arrow Object Store Rs",
 "revision": "0.14.2"
@@ -9739,7 +9744,11 @@
 "status": "active"
 },
 "arrow-rs": {
+"bug-database": "https://github.com/apache/arrow-rs/issues",
 "created": "2016-02-05",
+"description": "Official Rust implementation of Apache Arrow",
+"download-page": "https://downloads.apache.org/arrow/arrow-rs-60.2.0/",
+"homepage": "https://arrow.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
 {
@@ -10295,6 +10304,9 @@
 "name": "Apache Arrow Rs",
 "revision": "4.2.0"
 }
+],
+"repository": [
+"https://github.com/apache/arrow-rs/"
 ],
 "source": "release-catalog",
 "status": "active"
@@ -15687,6 +15699,11 @@
 "name": "Apache Calcite Avatica",
 "pmc": "calcite",
 "release": [
+{
+"created": "2026-12-13",
+"name": "Apache Calcite Avatica",
+"revision": "1.30.0"
+},
 {
 "created": "2026-09-20",
 "name": "Apache Calcite Avatica",
@@ -57399,6 +57416,31 @@
 "pmc": "grails",
 "release": [
 {
+"created": "2026-12-13",
+"name": "Apache Grails Core",
+"revision": "7.2.5"
+},
+{
+"created": "2026-12-13",
+"name": "Apache Grails Core",
+"revision": "7.0.18"
+},
+{
+"created": "2026-12-13",
+"name": "Apache Grails Core",
+"revision": "8.0.1"
+},
+{
+"created": "2026-12-13",
+"name": "Apache Grails Core",
+"revision": "7.1.8"
+},
+{
+"created": "2026-12-13",
+"name": "Apache Grails Core",
+"revision": "9.0.0-M1"
+},
+{
 "created": "2026-10-07",
 "name": "Apache Grails Core",
 "revision": "8.0.0"
@@ -68244,6 +68286,22 @@
 "revision": "10.0.0-incubating"
 }
 ],
+"source": "release-catalog",
+"status": "active"
+},
+"incubator-luovell": {
+"created": "2026-12-13",
+"description": "Luovell is a high-performance document-processing .NET library that provides low-memory streaming Excel reading/writing, Office template filling, and in-process Office-to-PDF conversion.",
+"homepage": "https://luovell.incubator.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"maintainer": [
+{
+"mbox": "mailto:dev@luovell.apache.org",
+"name": "Apache Luovell PPMC"
+}
+],
+"name": "Apache Luovell",
+"pmc": "incubator",
 "source": "release-catalog",
 "status": "active"
 },
@@ -94422,6 +94480,11 @@
 ],
 "release": [
 {
+"created": "2026-12-13",
+"name": "Apache Maven Surefire",
+"revision": "3.7.0"
+},
+{
 "created": "2026-10-26",
 "name": "Apache Maven Surefire",
 "revision": "3.6.1"
@@ -109486,8 +109549,13 @@
 "status": "active"
 },
 "pekko-http": {
+"bug-database": "https://github.com/apache/pekko-http/issues",
 "created": "2022-10-24",
+"description": "The Pekko HTTP modules implement a full server- and client-side HTTP stack on top of pekko-actor and pekko-stream. It's not a web-framework but rather a more general toolkit for providing and consuming HTTP-based services. While interaction with a browser is of course also in scope it is not the primary focus of Pekko HTTP.",
+"download-page": "https://pekko.apache.org/download",
+"homepage": "https://pekko.apache.org/docs/pekko-http/current/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://pekko.apache.org/how-to-contribute.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@pekko.apache.org",
@@ -109551,6 +109619,7 @@
 "repository": [
 "https://github.com/apache/pekko-http"
 ],
+"shortdesc": "The Streaming-first HTTP server/module of Apache Pekko",
 "source": "release-catalog",
 "status": "active"
 },
@@ -122674,6 +122743,11 @@
 "name": "Apache SkyWalking Banyandb",
 "pmc": "skywalking",
 "release": [
+{
+"created": "2026-12-14",
+"name": "Apache SkyWalking Banyandb",
+"revision": "0.12.0"
+},
 {
 "created": "2026-12-11",
 "name": "Apache SkyWalking Banyandb",
