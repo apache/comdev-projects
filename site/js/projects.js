@@ -221,7 +221,7 @@ function renderProjectPage(project, projectId) {
 
     // Title + description
     obj.innerHTML = logoImg(isIncubating ? [projectId.replace(/^incubator-/, ''), unixgroup] : [projectId, committeeId]) +
-        "<h1>" + project.name + " <font size='-1'>(a project managed by the <a href='committee.html?" + committeeId + "'>" + committee.name + " Committee</a>)</font></h1>";
+        "<h1>" + project.name + newBadge(isNewProject(projectId)) + " <font size='-1'>(a project managed by the <a href='committee.html?" + committeeId + "'>" + committee.name + " Committee</a>)</font></h1>";
 
     // project description
     appendElementWithInnerHTML(obj,'p',description.replace(/([^\r\n]+)\r?\n\r?\n/g,function(a) { return "<p>"+a+"</p>"}));
@@ -529,7 +529,7 @@ function renderCommitteePage(committeeId) {
     var unixgroup = committeeId; // there are probably a few exceptions...
     var committee = committees[committeeId];
 
-    obj.innerHTML = logoImg([committeeId]) + "<h1>" + committee.name + " Committee <font size='-2'>(also called PMC or <a href='https://www.apache.org/#projects-list' target='_blank'>Top Level Project</a>)</font></h1>";
+    obj.innerHTML = logoImg([committeeId]) + "<h1>" + committee.name + newBadge(isNewCommittee(committeeId)) + " Committee <font size='-2'>(also called PMC or <a href='https://www.apache.org/#projects-list' target='_blank'>Top Level Project</a>)</font></h1>";
 
     var description;
     if (!_.isEmpty(committee.shortdesc)) {
@@ -695,9 +695,78 @@ function projectIcon() {
     return "<img src='images/project.png' title='Project' style='vertical-align: middle; padding: 2px;'/> "
 }
 
+// ---- "New!" highlighting -------------------------------------------------
+// A project is new for NEW_MONTHS months after its committee was established
+// (committees.json 'established') or its podling started (podlings.json
+// 'started'). Both are 'YYYY-MM' strings, so they compare as text.
+var NEW_MONTHS = 6;
+
+function newCutoff() {
+    var d = new Date();
+    d.setMonth(d.getMonth() - NEW_MONTHS);
+    return d.toISOString().slice(0, 7);
+}
+
+function isNewDate(date) {
+    return !!date && String(date).slice(0, 7) >= newCutoff();
+}
+
+function isNewCommittee(id) {
+    return !!committees[id] && isNewDate(committees[id].established);
+}
+
+// project id as used in `projects`, e.g. 'fluss' or 'incubator-ossie'
+function isNewProject(id) {
+    var p = projects[id];
+    if (!p) return false;
+    if (p.pmc === 'incubator') {
+        var pod = podlings[id.replace(/^incubator-/, '')];
+        return !!pod && isNewDate(pod.started);
+    }
+    var c = committees[p.pmc];
+    // only the committee's own project is new, not every sub-project it hosts
+    return !!c && isNewDate(c.established) && (id === p.pmc || p.name === c.name);
+}
+
+function newBadge(isNew) {
+    return isNew ? " <span class='pnew' title='Established in the last " + NEW_MONTHS + " months: new communities welcome newcomers!'>NEW!</span>" : "";
+}
+
+// Newest first: [{id, name, kind, since, href}] for the front-page box
+function newProjectsList() {
+    var list = [], id;
+    for (id in committees) {
+        if (isNewCommittee(id)) {
+            list.push({id: id, name: committees[id].name, kind: 'Committee', since: committees[id].established,
+                       href: 'committee.html?' + id});
+        }
+    }
+    for (id in podlings) {
+        if (isNewDate(podlings[id].started)) {
+            list.push({id: id, name: podlings[id].name, kind: 'Incubating', since: podlings[id].started,
+                       href: 'project.html?incubator-' + id});
+        }
+    }
+    list.sort(function (a, b) { return a.since < b.since ? 1 : a.since > b.since ? -1 : (a.name < b.name ? -1 : 1); });
+    return list;
+}
+
+function renderNewBox() {
+    var box = document.getElementById('newbox');
+    if (!box) return;
+    // Graduated projects only: podlings are still incubating, not graduated
+    var list = newProjectsList().filter(function (n) { return n.kind === 'Committee'; });
+    if (!list.length) { box.style.display = 'none'; return; }
+    var html = "<h3><span class='pnew pnew-big'>NEW!</span> Graduated in the last " + NEW_MONTHS + " months</h3><ul>";
+    list.forEach(function (n) {
+        html += "<li><a href='" + n.href + "'>" + n.name.replace(/^Apache /, '').replace(/&/g, '&amp;').replace(/</g, '&lt;') + "</a></li>";
+    });
+    box.innerHTML = html + "</ul>";
+}
+
 function committeeLink(id) {
     var committee = committees[id];
-    return "<a href='committee.html?" + id + "'>" + committee.name + "</a> - " + committee.shortdesc;
+    return "<a href='committee.html?" + id + "'>" + committee.name + "</a>" + newBadge(isNewCommittee(id)) + " - " + committee.shortdesc;
 }
 
 function projectLink(id) {
@@ -707,7 +776,7 @@ function projectLink(id) {
         project = committees[id];
     }
     var tag = (project.status === 'retired') ? " <span class='pretired'>Retired</span>" : "";
-    return "<a href='project.html?" + id + "'>" + project.name + "</a>" + tag;
+    return "<a href='project.html?" + id + "'>" + project.name + "</a>" + tag + newBadge(projects[id] && isNewProject(id));
 }
 
 function projectDesc(id) {
@@ -1524,7 +1593,7 @@ function buildProjectListAsTable(json) {
         var pl = project['programming-language'] ? toArray(project['programming-language']).join(', ') : "Unknown";
 
         // Shove the result into a row
-        arr.push([ p, project.name, type, pmc, pl, Array.isArray(project.category) ? project.category.join(', ') : project.category])
+        arr.push([ p, project.name + newBadge(isNewProject(p)), type, pmc, pl, Array.isArray(project.category) ? project.category.join(', ') : project.category])
     }
 
     // Construct the data table
@@ -1598,6 +1667,7 @@ function renderFrontPage() {
     update_id('committees', numcommittees);
     update_id('projects', numProjects);
     update_id('podlings', curPodlings);
+    renderNewBox();
     // The history charts are on graphs.html (buildTimelines); the front
     // page shows the metro map instead (metro/metro.js).
 }

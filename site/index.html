@@ -32,6 +32,14 @@
      .chip:hover { background: #fff3e0; border-color: #d45500; }
      .ask-main .alt { font-size: .95em; }
      .ask-main .alt a { color: #d45500; font-weight: bold; }
+     .ask-side-col { flex: 1; display: flex; flex-direction: column; gap: 16px; align-self: flex-start; }
+     .newbox { border: 2px solid #ff3d6e; }
+     .newbox h3 { margin: 0 0 8px; }
+     .newbox .newlede { margin: 0 0 6px; color: #555; font-size: .9em; }
+     .ask-side.newbox { padding: 14px 18px; }
+     .newbox h3 { font-size: 1.05em; }
+     .newbox ul { margin: 0; padding-left: 18px; columns: 2; column-gap: 20px; }
+     .newbox li { margin: 2px 0; break-inside: avoid; }
      .ask-side { flex: 1; background: #fff; border-radius: 10px; padding: 20px 22px; box-shadow: 0 1px 4px rgba(0,0,0,.12);
                  align-self: flex-start; }
      .ask-side h3 { margin: 0 0 10px; color: #369; }
@@ -41,6 +49,7 @@
      .cta-source { font-size: .85em; color: #666; }
      @media (max-width: 760px) {
        .ask { flex-direction: column; gap: 20px; }
+       .ask-side-col { align-self: stretch; }
        .ask-main h2 { font-size: 1.5em; }
        .ask-side { align-self: stretch; }
      }
@@ -66,10 +75,13 @@
        </div>
        <p class="alt">Not sure? <a href="chooser.html">Help me choose a project &rarr;</a></p>
      </div>
+     <div class="ask-side-col">
      <div class="ask-side">
        <h3>Looking for a specific project?</h3>
        <input type="text" placeholder="Search projects&hellip;" onkeypress="checkKeyPress(event, this);" aria-label="Search projects">
        <div class="links"><a href="projects.html">All projects</a> <a href="committees.html">Committees</a> <a href="releases.html">Releases</a></div>
+     </div>
+     <div id="newbox" class="ask-side newbox"></div>
      </div>
    </div>
    <!-- FRONT-PAGE-CTA:END -->

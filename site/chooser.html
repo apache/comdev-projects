@@ -256,7 +256,7 @@ function card(p) {
   el.className = 'result';
   el.dataset.id = p.id;
   el.innerHTML = `<div class="logo">${logoHtml(p)}</div><div class="body"><span class="score"></span>
-      <h3>${esc(shortName(p.name))}</h3>
+      <h3>${esc(shortName(p.name))}${p.new ? ' <span class="pnew" title="Started in the last 6 months: newcomers welcome!">NEW!</span>' : ''}</h3>
       ${p.desc ? `<div class="desc">${esc(p.desc)}</div>` : ''}
       <div class="why">${p.language.length ? 'Languages: ' + esc(p.language.join(', ')) + ' · ' : ''}${
         p.committers ? p.committers + ' committers · ' : ''}${

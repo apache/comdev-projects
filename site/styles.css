@@ -532,3 +532,30 @@ html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_butto
 html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
   background: #2e3540 !important; color: #fff !important; border-color: #4a525e !important; }
 html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled { color: #6b7380 !important; }
+
+/* "New!" highlight for communities started in the last six months */
+.pnew {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff3d6e, #d4003c);
+  color: #fff;
+  font-size: .7em;
+  font-weight: bold;
+  letter-spacing: .04em;
+  padding: 1px 7px;
+  border-radius: 9px;
+  vertical-align: middle;
+  box-shadow: 0 0 6px rgba(255, 61, 110, .6);
+  text-decoration: none;
+}
+.pnew-big {
+  font-size: 1.1em;
+  padding: 2px 12px;
+  animation: pnew-pulse 2s ease-in-out infinite;
+}
+@keyframes pnew-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(255, 61, 110, .6); }
+  50% { box-shadow: 0 0 16px rgba(255, 61, 110, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pnew-big { animation: none; }
+}

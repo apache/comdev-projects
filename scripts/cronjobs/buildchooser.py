@@ -138,6 +138,18 @@ def activity_bucket(last, today):
     return 'quiet'
 
 
+NEW_MONTHS = 6
+
+
+def is_new(date, today):
+    """True if a 'YYYY-MM[-DD]' date is within the last NEW_MONTHS months."""
+    if not date:
+        return False
+    months = today.year * 12 + today.month - 1 - NEW_MONTHS
+    cutoff = '%04d-%02d' % (months // 12, months % 12 + 1)
+    return str(date)[:7] >= cutoff
+
+
 def main():
     projects = load('projects.json')
     committees = {c['id']: c for c in load('committees.json')}
@@ -215,6 +227,7 @@ def main():
             'activity': [activity_bucket(rel, today)],
             'lastRelease': rel.isoformat() if rel else None,
             'committers': committers,
+            'new': is_new(pod.get('started') if pmc == 'incubator' else est, today),
         })
 
     # Podlings without a DOAP: description-only record
@@ -230,6 +243,7 @@ def main():
             'language': [], 'area': classify([], text, AREAS), 'kind': classify([], text, KINDS),
             'maturity': ['incubating'], 'size': [size_bucket(committers)] if committers else [],
             'activity': [], 'lastRelease': None, 'committers': committers,
+            'new': is_new(p.get('started'), today),
         })
 
     def opts(field, labels):

@@ -39,12 +39,27 @@
   const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
   const shortName = n => String(n || '').replace(/^Apache\s+/, '').replace(/\s*\((Incubating|in the Attic)\)$/i, '');
 
+  // A project is "new" for six months after its committee was established
+  // (or its podling started). Months are 'YYYY-MM' strings, so they compare as text.
+  function newCutoff() {
+    const d = new Date();
+    d.setMonth(d.getMonth() - 6);
+    return d.toISOString().slice(0, 7);
+  }
+
   // ---------- 1. model --------------------------------------------------------
   // One station per committee (podlings: one each). The station takes the name
   // of the committee's main entry and the union of its entries' categories.
-  function buildModel(cfg, projects, committees, podlings) {
+  function buildModel(cfg, projects, committees, podlings, chooser) {
     const cat2line = {};
     cfg.lines.forEach((l, i) => l.categories.forEach(c => { cat2line[c.toLowerCase()] = i; }));
+    // Podlings have no categories in the release catalog, so they borrow the
+    // areas the project chooser guesses from their description (chooser.json).
+    // Each area maps to a line through "areas" in lines.json.
+    const area2line = {};
+    cfg.lines.forEach((l, i) => (l.areas || []).forEach(a => { area2line[a] = i; }));
+    const chooserAreas = {};
+    (chooser && chooser.projects || []).forEach(r => { chooserAreas[r.id] = r.area || []; });
     const groups = {};
     Object.keys(projects).forEach(id => {
       const p = projects[id];
@@ -76,8 +91,23 @@
       const pod = isPod ? (podlings[key.replace(/^incubator-/, '')] || {}) : {};
       const com = committees[key] || {};
       let name = shortName(isPod ? (pod.name || p.name) : (com.name || p.name));
+      // every podling is also on the Incubating line (the line flagged "podlings")
+      if (isPod) {
+        if (!lines.size) {
+          // no categories: use at most podling_area_lines_max lines from the guessed areas
+          const guessed = [];
+          (chooserAreas[key] || chooserAreas[key.replace(/^incubator-/, '')] || []).forEach(a => {
+            const li = area2line[a];
+            if (li != null && guessed.indexOf(li) < 0) guessed.push(li);
+          });
+          guessed.slice(0, cfg.podling_area_lines_max || 2).forEach(li => lines.add(li));
+        }
+        cfg.lines.forEach((l, i) => { if (l.podlings) lines.add(i); });
+      }
+      const since = isPod ? pod.started : com.established;
       stations.push({
         key, main, name, podling: isPod,
+        isNew: !!since && String(since).slice(0, 7) >= newCutoff(),
         lines: [...lines].sort((a, b) => a - b),
         langs,
         count: ids.length,
@@ -429,7 +459,7 @@
       const at = geo.stationPos.get(st);
       if (!at) return;
       const fs = st.lines.length > 1 ? 12 : 10.5;
-      const w = st.name.length * fs * 0.56, h = fs * 1.1, gap = st.lines.length > 1 ? 11 : 9;
+      const w = (st.name.length + (st.isNew ? 5 : 0)) * fs * 0.56, h = fs * 1.1, gap = st.lines.length > 1 ? 11 : 9;
       const nrm = [-at.u[1], at.u[0]];
       const cands = [
         [nrm[0], nrm[1]], [-nrm[0], -nrm[1]], [1, 0], [-1, 0], [0, -1], [0, 1], [.7, -.7], [-.7, -.7], [.7, .7], [-.7, .7],
@@ -479,7 +509,7 @@
       }
     });
     labels.forEach((l, st) => {
-      svg += `<text class="lbl fg" data-s="${st.i}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${l.fs}" text-anchor="${l.anchor}"${st.lines.length > 1 ? ' font-weight="bold"' : ''} fill="#1c1c1c">${esc(st.name)}</text>`;
+      svg += `<text class="lbl fg" data-s="${st.i}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" font-size="${l.fs}" text-anchor="${l.anchor}"${st.lines.length > 1 ? ' font-weight="bold"' : ''} fill="#1c1c1c">${esc(st.name)}${st.isNew ? '<tspan class="newtag" dx="4" font-weight="bold" fill="#d4003c">NEW!</tspan>' : ''}</text>`;
     });
     // legend
     const ly = minY + Hh - 24 * Math.ceil(cfg.lines.length / 3) - 10, colW = (W - pad) / 3;
@@ -550,8 +580,8 @@
       const s = D.stations[state.sel];
       const page = s.podling ? `/project.html?${encodeURIComponent(s.main)}` : `/committee.html?${encodeURIComponent(s.key)}`;
       panel.innerHTML =
-        `<button class="x" data-clear aria-label="Close">×</button><h2>${esc(s.name)}</h2>` +
-        `<div class="kind">${s.podling ? 'Podling' : 'Committee'} · ${s.lines.length > 1 ? 'Interchange · ' + s.lines.length + ' lines' : 'Station'}` +
+        `<button class="x" data-clear aria-label="Close">×</button><h2>${esc(s.name)}${s.isNew ? ' <span class="newtag">NEW!</span>' : ''}</h2>` +
+        `<div class="kind">${s.podling ? 'Podling (Incubating)' : 'Committee'} · ${s.lines.length > 1 ? 'Interchange · ' + s.lines.length + ' lines' : 'Station'}` +
         `${s.count > 1 ? ' · ' + s.count + ' projects' : ''}</div>` +
         `<div class="chips">${s.lines.map(chip).join('')}</div>` +
         (s.langs.length ? `<div class="members">Languages: <b>${esc(s.langs.join(', '))}</b></div>` : '') +
@@ -696,13 +726,14 @@
     getJSON('/json/foundation/projects.json'),
     getJSON('/json/foundation/committees.json'),
     getJSON('/json/foundation/podlings.json'),
-  ]).then(([cfg, projects, committeeList, podlings]) => {
+    getJSON('/json/foundation/chooser.json').catch(() => null),
+  ]).then(([cfg, projects, committeeList, podlings, chooser]) => {
     const committees = {};
     (committeeList || []).forEach(c => { committees[c.id] = c; });
     status.textContent = 'Laying out the map…';
     setTimeout(() => {                 // let the status paint first
       const t0 = performance.now();
-      const model = buildModel(cfg, projects, committees, podlings || {});
+      const model = buildModel(cfg, projects, committees, podlings || {}, chooser);
       const best = layoutHubs(model);
       const geo = buildGeometry(model, best);
       const labels = placeLabels(model, geo);

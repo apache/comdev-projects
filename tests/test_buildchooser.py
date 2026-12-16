@@ -80,8 +80,10 @@ def chooser(tmp_path, monkeypatch):
     })
     w('committees.json', [{'id': 'foo', 'established': '2001-01-01'},
                           {'id': 'bar', 'established': str(datetime.date.today().year) + '-01-01'}])
+    this_month = datetime.date.today().strftime('%Y-%m')
     w('podlings.json', {'pod': {'description': 'streaming thing'},
-                        'only': {'name': 'Only Podling', 'description': 'ml model training'}})
+                        'only': {'name': 'Only Podling', 'description': 'ml model training',
+                                 'started': this_month}})
     w('releases.json', {'foo': {'Foo-1': recent}, 'bar': {'Bar-1': '2001-01-01'}})
     w('groups.json', {'foo': ['a'] * 30, 'bar': ['a'] * 5, 'pod': ['a'] * 3})
     bc.main()
@@ -108,6 +110,13 @@ def test_podling_with_and_without_doap(chooser):
     ids = records(chooser)
     assert ids['incubator-pod']['maturity'] == ['incubating']
     assert ids['only']['podling'] is True
+
+
+def test_new_flag(chooser):
+    ids = records(chooser)
+    assert ids['only']['new'] is True          # podling started this month
+    assert ids['incubator-pod']['new'] is False  # no start date
+    assert ids['foo']['new'] is False          # established 2001
 
 
 def test_language_buckets(chooser):

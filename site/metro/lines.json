@@ -14,6 +14,11 @@
     "big-data",
     "hadoop",
     "data-engineering"
+   ],
+   "areas": [
+    "Big data & analytics",
+    "Streaming & messaging",
+    "Machine learning & AI"
    ]
   },
   {
@@ -40,6 +45,11 @@
     "identity-management",
     "identity-provisioning",
     "SDK"
+   ],
+   "areas": [
+    "Web, HTTP & APIs",
+    "Security & identity",
+    "Integration & workflow"
    ]
   },
   {
@@ -51,6 +61,10 @@
     "distributed-sql-database",
     "data-management-platform",
     "geospatial"
+   ],
+   "areas": [
+    "Databases & storage",
+    "Geospatial & science"
    ]
   },
   {
@@ -79,6 +93,9 @@
     "content",
     "search",
     "data-visualization"
+   ],
+   "areas": [
+    "Content, search & documents"
    ]
   },
   {
@@ -88,6 +105,9 @@
     "build-management",
     "testing",
     "ide"
+   ],
+   "areas": [
+    "Build, testing & dev tools"
    ]
   },
   {
@@ -97,7 +117,18 @@
     "cloud",
     "iot",
     "observability"
+   ],
+   "areas": [
+    "Cloud & infrastructure",
+    "IoT & edge"
    ]
+  },
+  {
+   "name": "Incubating",
+   "color": "#7AB800",
+   "podlings": true,
+   "categories": []
   }
- ]
+ ],
+ "podling_area_lines_max": 2
 }
