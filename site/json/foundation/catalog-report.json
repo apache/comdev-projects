@@ -1,14 +1,19 @@
 {
-"catalog_entries": 1523,
-"dropped_ids": [],
-"new_ids": [],
+"catalog_entries": 1522,
+"dropped_ids": [
+"incubator-asyncband"
+],
+"new_ids": [
+"asyncband",
+"frontrange"
+],
 "pre_whimsy_retired_to_attic": {
 "avalon": 36,
 "java": 3,
 "xml": 2,
 "zest": 2
 },
-"projects_written": 1525,
+"projects_written": 1526,
 "retired_in_active_committees": [
 "activemq-apollo",
 "activemq-camel",
@@ -47,7 +52,22 @@
 "commons-proxy",
 "commons-sanselan",
 "commons-transaction",
+"cordova-amazon-fireos",
 "cordova-blackberry",
+"cordova-blackberry10",
+"cordova-firefoxos",
+"cordova-osx",
+"cordova-plugin-compat",
+"cordova-plugin-console",
+"cordova-plugin-contacts",
+"cordova-plugin-globalization",
+"cordova-plugin-legacy-whitelist",
+"cordova-plugin-whitelist",
+"cordova-plugin-wkwebview-engine",
+"cordova-ubuntu",
+"cordova-webos",
+"cordova-windows",
+"cordova-wp8",
 "cxf-dosgi",
 "datasketches-cpppy",
 "datasketches-memory17",
@@ -184,10 +204,12 @@
 "ws-xmlrpc"
 ],
 "status_counts": {
-"active": 1073,
-"retired": 450
+"active": 1056,
+"retired": 466
 },
 "stub_committees": [
+"asyncband",
+"frontrange",
 "gump",
 "whimsy"
 ],

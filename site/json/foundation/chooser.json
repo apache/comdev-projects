@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16 02:00 UTC",
+ "generated": "2026-12-17 02:00 UTC",
  "questions": [
   {
    "id": "area",
@@ -14,7 +14,7 @@
     {
      "value": "Databases & storage",
      "label": "Databases & storage",
-     "count": 66
+     "count": 65
     },
     {
      "value": "Streaming & messaging",
@@ -24,7 +24,7 @@
     {
      "value": "Machine learning & AI",
      "label": "Machine learning & AI",
-     "count": 18
+     "count": 19
     },
     {
      "value": "Web, HTTP & APIs",
@@ -181,7 +181,7 @@
     {
      "value": "Rust",
      "label": "Rust",
-     "count": 10
+     "count": 9
     },
     {
      "value": "SQL",
@@ -208,7 +208,7 @@
     {
      "value": "A library or framework I embed in my code",
      "label": "A library or framework I embed in my code",
-     "count": 109
+     "count": 110
     },
     {
      "value": "A server or platform I run",
@@ -218,7 +218,7 @@
     {
      "value": "A tool I use from the command line or IDE",
      "label": "A tool I use from the command line or IDE",
-     "count": 57
+     "count": 58
     }
    ]
   },
@@ -230,7 +230,7 @@
     {
      "value": "small",
      "label": "Small - where every contribution is noticed",
-     "count": 85
+     "count": 84
     },
     {
      "value": "medium",
@@ -252,17 +252,17 @@
     {
      "value": "incubating",
      "label": "Brand new (in the Incubator)",
-     "count": 24
+     "count": 23
     },
     {
      "value": "young",
      "label": "Young - graduated in the last 5 years",
-     "count": 56
+     "count": 58
     },
     {
      "value": "established",
      "label": "Established and battle-tested",
-     "count": 157
+     "count": 156
     }
    ]
   },
@@ -274,7 +274,7 @@
     {
      "value": "very",
      "label": "Very active - released in the last 6 months",
-     "count": 172
+     "count": 171
     },
     {
      "value": "active",
@@ -284,7 +284,7 @@
     {
      "value": "quiet",
      "label": "Quieter - could use new energy",
-     "count": 38
+     "count": 39
     }
    ]
   }
@@ -316,7 +316,8 @@
     "very"
    ],
    "lastRelease": "2026-09-24",
-   "committers": 44
+   "committers": 44,
+   "new": false
   },
   {
    "id": "activemq",
@@ -350,7 +351,8 @@
     "very"
    ],
    "lastRelease": "2026-10-27",
-   "committers": 65
+   "committers": 65,
+   "new": false
   },
   {
    "id": "age",
@@ -378,7 +380,8 @@
     "very"
    ],
    "lastRelease": "2026-08-06",
-   "committers": 20
+   "committers": 20,
+   "new": false
   },
   {
    "id": "airavata",
@@ -408,7 +411,8 @@
     "quiet"
    ],
    "lastRelease": "2024-12-10",
-   "committers": 46
+   "committers": 46,
+   "new": false
   },
   {
    "id": "airflow",
@@ -437,7 +441,8 @@
     "very"
    ],
    "lastRelease": "2026-12-11",
-   "committers": 80
+   "committers": 80,
+   "new": false
   },
   {
    "id": "allura",
@@ -462,7 +467,8 @@
     "very"
    ],
    "lastRelease": "2026-11-23",
-   "committers": 19
+   "committers": 19,
+   "new": false
   },
   {
    "id": "ambari",
@@ -492,7 +498,8 @@
     "quiet"
    ],
    "lastRelease": "2025-03-25",
-   "committers": 24
+   "committers": 24,
+   "new": false
   },
   {
    "id": "incubator-amoro",
@@ -517,7 +524,8 @@
     "very"
    ],
    "lastRelease": "2026-11-10",
-   "committers": 27
+   "committers": 27,
+   "new": false
   },
   {
    "id": "answer",
@@ -540,7 +548,8 @@
     "very"
    ],
    "lastRelease": "2026-10-08",
-   "committers": 18
+   "committers": 18,
+   "new": false
   },
   {
    "id": "ant",
@@ -567,7 +576,8 @@
     "very"
    ],
    "lastRelease": "2026-09-25",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "apisix",
@@ -594,7 +604,8 @@
     "very"
    ],
    "lastRelease": "2026-11-19",
-   "committers": 65
+   "committers": 65,
+   "new": false
   },
   {
    "id": "aries",
@@ -619,7 +630,8 @@
     "very"
    ],
    "lastRelease": "2026-10-19",
-   "committers": 56
+   "committers": 56,
+   "new": false
   },
   {
    "id": "arrow",
@@ -657,8 +669,9 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-15",
-   "committers": 122
+   "lastRelease": "2026-12-16",
+   "committers": 122,
+   "new": false
   },
   {
    "id": "artemis",
@@ -683,7 +696,8 @@
     "very"
    ],
    "lastRelease": "2026-09-09",
-   "committers": 65
+   "committers": 65,
+   "new": false
   },
   {
    "id": "asterixdb",
@@ -708,30 +722,32 @@
     "active"
    ],
    "lastRelease": "2026-01-29",
-   "committers": 48
+   "committers": 48,
+   "new": false
   },
   {
-   "id": "incubator-asyncband",
+   "id": "asyncband",
    "name": "Apache Asyncband",
-   "desc": "Asyncband is a focused collection of composable, runtime-agnostic concurrency building blocks for async Rust. It provides synchronization, initialization, task coordination, channels, resource reuse, and workload control without choosing an executor for the application.",
-   "homepage": "https://asyncband.apache.org/",
-   "pmc": "incubator",
-   "language": [
-    "Rust"
-   ],
+   "desc": "a runtime-agnostic library providing essential synchronization primitives for asynchronous Rust programming",
+   "homepage": "https://asyncband.apache.org",
+   "pmc": "asyncband",
+   "language": [],
    "area": [],
-   "kind": [],
+   "kind": [
+    "A library or framework I embed in my code"
+   ],
    "maturity": [
-    "incubating"
+    "young"
    ],
    "size": [
     "small"
    ],
    "activity": [
-    "very"
+    "quiet"
    ],
-   "lastRelease": "2026-11-30",
-   "committers": 10
+   "lastRelease": null,
+   "committers": 10,
+   "new": true
   },
   {
    "id": "atlas",
@@ -752,7 +768,8 @@
     "active"
    ],
    "lastRelease": "2026-04-30",
-   "committers": 51
+   "committers": 51,
+   "new": false
   },
   {
    "id": "auron",
@@ -775,7 +792,8 @@
     "very"
    ],
    "lastRelease": "2026-11-18",
-   "committers": 24
+   "committers": 24,
+   "new": true
   },
   {
    "id": "avro",
@@ -812,7 +830,8 @@
     "very"
    ],
    "lastRelease": "2026-08-12",
-   "committers": 39
+   "committers": 39,
+   "new": false
   },
   {
    "id": "axis-axis2",
@@ -845,7 +864,8 @@
     "very"
    ],
    "lastRelease": "2026-10-28",
-   "committers": 66
+   "committers": 66,
+   "new": false
   },
   {
    "id": "beam",
@@ -875,7 +895,8 @@
     "very"
    ],
    "lastRelease": "2026-11-19",
-   "committers": 102
+   "committers": 102,
+   "new": false
   },
   {
    "id": "incubator-bifromq",
@@ -898,7 +919,8 @@
     "very"
    ],
    "lastRelease": "2026-11-28",
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "bigtop",
@@ -926,7 +948,8 @@
     "very"
    ],
    "lastRelease": "2026-08-14",
-   "committers": 46
+   "committers": 46,
+   "new": false
   },
   {
    "id": "bookkeeper",
@@ -954,7 +977,8 @@
     "very"
    ],
    "lastRelease": "2026-10-20",
-   "committers": 32
+   "committers": 32,
+   "new": false
   },
   {
    "id": "brooklyn",
@@ -983,7 +1007,8 @@
     "quiet"
    ],
    "lastRelease": "2024-02-19",
-   "committers": 20
+   "committers": 20,
+   "new": false
   },
   {
    "id": "brpc",
@@ -1013,7 +1038,8 @@
     "very"
    ],
    "lastRelease": "2026-09-17",
-   "committers": 22
+   "committers": 22,
+   "new": false
   },
   {
    "id": "buildstream",
@@ -1034,7 +1060,8 @@
     "very"
    ],
    "lastRelease": "2026-11-24",
-   "committers": 6
+   "committers": 6,
+   "new": false
   },
   {
    "id": "incubator-burr",
@@ -1061,7 +1088,8 @@
     "very"
    ],
    "lastRelease": "2026-08-25",
-   "committers": 10
+   "committers": 10,
+   "new": false
   },
   {
    "id": "bval",
@@ -1088,7 +1116,8 @@
     "very"
    ],
    "lastRelease": "2026-08-03",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "calcite",
@@ -1119,7 +1148,8 @@
     "very"
    ],
    "lastRelease": "2026-12-13",
-   "committers": 83
+   "committers": 83,
+   "new": false
   },
   {
    "id": "incubator-caldera",
@@ -1147,7 +1177,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 9
+   "committers": 9,
+   "new": false
   },
   {
    "id": "camel",
@@ -1177,7 +1208,8 @@
     "very"
    ],
    "lastRelease": "2026-12-10",
-   "committers": 98
+   "committers": 98,
+   "new": false
   },
   {
    "id": "carbondata",
@@ -1206,7 +1238,8 @@
     "active"
    ],
    "lastRelease": "2026-03-25",
-   "committers": 28
+   "committers": 28,
+   "new": false
   },
   {
    "id": "incubator-casbin",
@@ -1227,7 +1260,8 @@
     "very"
    ],
    "lastRelease": "2026-12-06",
-   "committers": 13
+   "committers": 13,
+   "new": false
   },
   {
    "id": "cassandra",
@@ -1256,7 +1290,8 @@
     "very"
    ],
    "lastRelease": "2026-12-10",
-   "committers": 101
+   "committers": 101,
+   "new": false
   },
   {
    "id": "causeway",
@@ -1283,7 +1318,8 @@
     "very"
    ],
    "lastRelease": "2026-07-12",
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "cayenne",
@@ -1315,7 +1351,8 @@
     "very"
    ],
    "lastRelease": "2026-11-04",
-   "committers": 24
+   "committers": 24,
+   "new": false
   },
   {
    "id": "celeborn",
@@ -1340,7 +1377,8 @@
     "very"
    ],
    "lastRelease": "2026-08-16",
-   "committers": 28
+   "committers": 28,
+   "new": false
   },
   {
    "id": "celix",
@@ -1366,7 +1404,8 @@
     "quiet"
    ],
    "lastRelease": "2023-09-27",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "incubator-cloudberry",
@@ -1391,7 +1430,8 @@
     "very"
    ],
    "lastRelease": "2026-11-03",
-   "committers": 35
+   "committers": 35,
+   "new": false
   },
   {
    "id": "cloudstack",
@@ -1422,7 +1462,8 @@
     "very"
    ],
    "lastRelease": "2026-12-10",
-   "committers": 153
+   "committers": 153,
+   "new": false
   },
   {
    "id": "commons-lang",
@@ -1447,7 +1488,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 151
+   "committers": 151,
+   "new": false
   },
   {
    "id": "cordova",
@@ -1478,7 +1520,8 @@
     "very"
    ],
    "lastRelease": "2026-11-09",
-   "committers": 100
+   "committers": 100,
+   "new": false
   },
   {
    "id": "couchdb",
@@ -1513,7 +1556,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 73
+   "committers": 73,
+   "new": false
   },
   {
    "id": "ctakes",
@@ -1543,7 +1587,8 @@
     "quiet"
    ],
    "lastRelease": "2025-03-06",
-   "committers": 40
+   "committers": 40,
+   "new": false
   },
   {
    "id": "curator",
@@ -1571,7 +1616,8 @@
     "active"
    ],
    "lastRelease": "2025-07-23",
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "cxf",
@@ -1601,7 +1647,8 @@
     "very"
    ],
    "lastRelease": "2026-12-10",
-   "committers": 45
+   "committers": 45,
+   "new": false
   },
   {
    "id": "daffodil",
@@ -1631,7 +1678,8 @@
     "very"
    ],
    "lastRelease": "2026-12-09",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "datafu",
@@ -1659,7 +1707,8 @@
     "quiet"
    ],
    "lastRelease": "2025-04-17",
-   "committers": 20
+   "committers": 20,
+   "new": false
   },
   {
    "id": "datafusion",
@@ -1689,7 +1738,8 @@
     "very"
    ],
    "lastRelease": "2026-12-04",
-   "committers": 63
+   "committers": 63,
+   "new": false
   },
   {
    "id": "datasketches",
@@ -1723,7 +1773,8 @@
     "very"
    ],
    "lastRelease": "2026-12-04",
-   "committers": 27
+   "committers": 27,
+   "new": false
   },
   {
    "id": "deltaspike",
@@ -1754,7 +1805,8 @@
     "active"
    ],
    "lastRelease": "2025-08-11",
-   "committers": 36
+   "committers": 36,
+   "new": false
   },
   {
    "id": "db-derby",
@@ -1782,7 +1834,8 @@
     "active"
    ],
    "lastRelease": "2025-08-13",
-   "committers": 48
+   "committers": 48,
+   "new": false
   },
   {
    "id": "devlake",
@@ -1805,7 +1858,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 41
+   "committers": 41,
+   "new": false
   },
   {
    "id": "directory-ldap-api",
@@ -1831,7 +1885,8 @@
     "very"
    ],
    "lastRelease": "2026-09-28",
-   "committers": 58
+   "committers": 58,
+   "new": false
   },
   {
    "id": "dolphinscheduler",
@@ -1856,7 +1911,8 @@
     "very"
    ],
    "lastRelease": "2026-09-08",
-   "committers": 60
+   "committers": 60,
+   "new": false
   },
   {
    "id": "doris",
@@ -1886,7 +1942,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 111
+   "committers": 111,
+   "new": false
   },
   {
    "id": "drill",
@@ -1914,7 +1971,8 @@
     "quiet"
    ],
    "lastRelease": "2025-06-17",
-   "committers": 65
+   "committers": 65,
+   "new": false
   },
   {
    "id": "druid",
@@ -1943,7 +2001,8 @@
     "very"
    ],
    "lastRelease": "2026-11-18",
-   "committers": 77
+   "committers": 77,
+   "new": false
   },
   {
    "id": "dubbo",
@@ -1974,7 +2033,8 @@
     "very"
    ],
    "lastRelease": "2026-11-07",
-   "committers": 119
+   "committers": 119,
+   "new": false
   },
   {
    "id": "echarts",
@@ -2001,7 +2061,8 @@
     "active"
    ],
    "lastRelease": "2026-05-19",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "empire-db",
@@ -2029,7 +2090,8 @@
     "very"
    ],
    "lastRelease": "2026-07-21",
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "eventmesh",
@@ -2057,7 +2119,8 @@
     "active"
    ],
    "lastRelease": "2025-12-30",
-   "committers": 54
+   "committers": 54,
+   "new": false
   },
   {
    "id": "felix",
@@ -2083,7 +2146,8 @@
     "very"
    ],
    "lastRelease": "2026-12-11",
-   "committers": 68
+   "committers": 68,
+   "new": false
   },
   {
    "id": "fesod",
@@ -2106,7 +2170,8 @@
     "very"
    ],
    "lastRelease": "2026-10-07",
-   "committers": 13
+   "committers": 13,
+   "new": true
   },
   {
    "id": "fineract",
@@ -2133,7 +2198,8 @@
     "very"
    ],
    "lastRelease": "2026-10-29",
-   "committers": 58
+   "committers": 58,
+   "new": false
   },
   {
    "id": "flagon",
@@ -2157,7 +2223,8 @@
     "quiet"
    ],
    "lastRelease": "2024-04-03",
-   "committers": 20
+   "committers": 20,
+   "new": false
   },
   {
    "id": "flex",
@@ -2185,7 +2252,8 @@
     "quiet"
    ],
    "lastRelease": "2023-04-17",
-   "committers": 67
+   "committers": 67,
+   "new": false
   },
   {
    "id": "flink",
@@ -2214,7 +2282,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 132
+   "committers": 132,
+   "new": false
   },
   {
    "id": "fluss",
@@ -2239,7 +2308,8 @@
     "very"
    ],
    "lastRelease": "2026-09-21",
-   "committers": 26
+   "committers": 26,
+   "new": true
   },
   {
    "id": "xmlgraphics-fop",
@@ -2267,7 +2337,8 @@
     "very"
    ],
    "lastRelease": "2026-10-20",
-   "committers": 22
+   "committers": 22,
+   "new": false
   },
   {
    "id": "fory",
@@ -2290,7 +2361,8 @@
     "very"
    ],
    "lastRelease": "2026-11-13",
-   "committers": 19
+   "committers": 19,
+   "new": false
   },
   {
    "id": "freemarker",
@@ -2320,7 +2392,32 @@
     "very"
    ],
    "lastRelease": "2026-08-27",
-   "committers": 12
+   "committers": 12,
+   "new": false
+  },
+  {
+   "id": "frontrange",
+   "name": "Apache Frontrange",
+   "desc": "AI model construction and tooling",
+   "homepage": "https://frontrange.apache.org",
+   "pmc": "frontrange",
+   "language": [],
+   "area": [
+    "Machine learning & AI"
+   ],
+   "kind": [
+    "A tool I use from the command line or IDE"
+   ],
+   "maturity": [
+    "young"
+   ],
+   "size": [],
+   "activity": [
+    "quiet"
+   ],
+   "lastRelease": null,
+   "committers": null,
+   "new": true
   },
   {
    "id": "incubator-geaflow",
@@ -2346,7 +2443,8 @@
     "active"
    ],
    "lastRelease": "2026-06-10",
-   "committers": 13
+   "committers": 13,
+   "new": false
   },
   {
    "id": "geode",
@@ -2375,7 +2473,8 @@
     "very"
    ],
    "lastRelease": "2026-11-13",
-   "committers": 127
+   "committers": 127,
+   "new": false
   },
   {
    "id": "geronimo",
@@ -2403,7 +2502,8 @@
     "very"
    ],
    "lastRelease": "2026-11-11",
-   "committers": 71
+   "committers": 71,
+   "new": false
   },
   {
    "id": "gluten",
@@ -2424,7 +2524,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 48
+   "committers": 48,
+   "new": false
   },
   {
    "id": "gobblin",
@@ -2454,7 +2555,8 @@
     "quiet"
    ],
    "lastRelease": "2023-06-14",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "grails",
@@ -2481,8 +2583,9 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-13",
-   "committers": 19
+   "lastRelease": "2026-12-16",
+   "committers": 19,
+   "new": false
   },
   {
    "id": "incubator-graphar",
@@ -2505,7 +2608,8 @@
     "active"
    ],
    "lastRelease": "2025-08-19",
-   "committers": 14
+   "committers": 14,
+   "new": false
   },
   {
    "id": "gravitino",
@@ -2531,7 +2635,8 @@
     "very"
    ],
    "lastRelease": "2026-12-07",
-   "committers": 30
+   "committers": 30,
+   "new": false
   },
   {
    "id": "groovy",
@@ -2557,7 +2662,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 25
+   "committers": 25,
+   "new": false
   },
   {
    "id": "guacamole",
@@ -2585,7 +2691,8 @@
     "quiet"
    ],
    "lastRelease": "2025-06-19",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "gump",
@@ -2608,7 +2715,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "hadoop",
@@ -2637,7 +2745,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 252
+   "committers": 252,
+   "new": false
   },
   {
    "id": "incubator-hamilton",
@@ -2665,7 +2774,8 @@
     "very"
    ],
    "lastRelease": "2026-07-14",
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "hbase",
@@ -2693,7 +2803,8 @@
     "very"
    ],
    "lastRelease": "2026-12-07",
-   "committers": 117
+   "committers": 117,
+   "new": false
   },
   {
    "id": "helix",
@@ -2722,7 +2833,8 @@
     "very"
    ],
    "lastRelease": "2026-06-30",
-   "committers": 28
+   "committers": 28,
+   "new": false
   },
   {
    "id": "hertzbeat",
@@ -2747,7 +2859,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "hive",
@@ -2778,7 +2891,8 @@
     "very"
    ],
    "lastRelease": "2026-08-18",
-   "committers": 114
+   "committers": 114,
+   "new": false
   },
   {
    "id": "hop",
@@ -2807,7 +2921,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 27
+   "committers": 27,
+   "new": false
   },
   {
    "id": "httpd-http-server",
@@ -2835,7 +2950,8 @@
     "very"
    ],
    "lastRelease": "2026-12-09",
-   "committers": 131
+   "committers": 131,
+   "new": false
   },
   {
    "id": "httpcomponents-core",
@@ -2864,8 +2980,9 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-10",
-   "committers": 20
+   "lastRelease": "2026-12-16",
+   "committers": 20,
+   "new": false
   },
   {
    "id": "hudi",
@@ -2895,7 +3012,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 45
+   "committers": 45,
+   "new": false
   },
   {
    "id": "hugegraph",
@@ -2920,7 +3038,8 @@
     "active"
    ],
    "lastRelease": "2025-11-13",
-   "committers": 22
+   "committers": 22,
+   "new": false
   },
   {
    "id": "iceberg",
@@ -2952,7 +3071,8 @@
     "very"
    ],
    "lastRelease": "2026-11-27",
-   "committers": 42
+   "committers": 42,
+   "new": false
   },
   {
    "id": "iggy",
@@ -2977,7 +3097,8 @@
     "very"
    ],
    "lastRelease": "2026-11-07",
-   "committers": 20
+   "committers": 20,
+   "new": true
   },
   {
    "id": "ignite",
@@ -3012,7 +3133,8 @@
     "active"
    ],
    "lastRelease": "2026-04-23",
-   "committers": 82
+   "committers": 82,
+   "new": false
   },
   {
    "id": "impala",
@@ -3041,7 +3163,8 @@
     "very"
    ],
    "lastRelease": "2026-10-05",
-   "committers": 74
+   "committers": 74,
+   "new": false
   },
   {
    "id": "iotdb",
@@ -3076,7 +3199,8 @@
     "very"
    ],
    "lastRelease": "2026-11-20",
-   "committers": 84
+   "committers": 84,
+   "new": false
   },
   {
    "id": "jackrabbit",
@@ -3105,7 +3229,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 61
+   "committers": 61,
+   "new": false
   },
   {
    "id": "james",
@@ -3134,7 +3259,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 44
+   "committers": 44,
+   "new": false
   },
   {
    "id": "jena",
@@ -3163,7 +3289,8 @@
     "very"
    ],
    "lastRelease": "2026-07-27",
-   "committers": 21
+   "committers": 21,
+   "new": false
   },
   {
    "id": "jmeter",
@@ -3192,7 +3319,8 @@
     "quiet"
    ],
    "lastRelease": "2024-01-07",
-   "committers": 13
+   "committers": 13,
+   "new": false
   },
   {
    "id": "johnzon",
@@ -3213,7 +3341,8 @@
     "very"
    ],
    "lastRelease": "2026-10-16",
-   "committers": 10
+   "committers": 10,
+   "new": false
   },
   {
    "id": "jspwiki",
@@ -3244,7 +3373,8 @@
     "very"
    ],
    "lastRelease": "2026-11-27",
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "juneau",
@@ -3271,7 +3401,8 @@
     "very"
    ],
    "lastRelease": "2026-11-25",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "kafka",
@@ -3299,7 +3430,8 @@
     "very"
    ],
    "lastRelease": "2026-10-20",
-   "committers": 73
+   "committers": 73,
+   "new": false
   },
   {
    "id": "karaf",
@@ -3326,7 +3458,8 @@
     "very"
    ],
    "lastRelease": "2026-11-26",
-   "committers": 34
+   "committers": 34,
+   "new": false
   },
   {
    "id": "incubator-kie",
@@ -3351,7 +3484,8 @@
     "active"
    ],
    "lastRelease": "2026-03-29",
-   "committers": 66
+   "committers": 66,
+   "new": false
   },
   {
    "id": "knox",
@@ -3383,7 +3517,8 @@
     "very"
    ],
    "lastRelease": "2026-09-29",
-   "committers": 26
+   "committers": 26,
+   "new": false
   },
   {
    "id": "kudu",
@@ -3411,7 +3546,8 @@
     "very"
    ],
    "lastRelease": "2026-12-01",
-   "committers": 36
+   "committers": 36,
+   "new": false
   },
   {
    "id": "kvrocks",
@@ -3434,7 +3570,8 @@
     "very"
    ],
    "lastRelease": "2026-09-19",
-   "committers": 30
+   "committers": 30,
+   "new": false
   },
   {
    "id": "kylin",
@@ -3462,7 +3599,8 @@
     "very"
    ],
    "lastRelease": "2026-10-15",
-   "committers": 53
+   "committers": 53,
+   "new": false
   },
   {
    "id": "kyuubi",
@@ -3485,7 +3623,8 @@
     "very"
    ],
    "lastRelease": "2026-12-10",
-   "committers": 30
+   "committers": 30,
+   "new": false
   },
   {
    "id": "libcloud",
@@ -3514,7 +3653,8 @@
     "active"
    ],
    "lastRelease": "2026-04-16",
-   "committers": 26
+   "committers": 26,
+   "new": false
   },
   {
    "id": "linkis",
@@ -3543,7 +3683,8 @@
     "active"
    ],
    "lastRelease": "2025-10-17",
-   "committers": 40
+   "committers": 40,
+   "new": false
   },
   {
    "id": "livy",
@@ -3568,7 +3709,8 @@
     "active"
    ],
    "lastRelease": "2026-01-09",
-   "committers": 25
+   "committers": 25,
+   "new": false
   },
   {
    "id": "logging-log4j",
@@ -3593,7 +3735,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 49
+   "committers": 49,
+   "new": false
   },
   {
    "id": "lucene",
@@ -3619,7 +3762,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 114
+   "committers": 114,
+   "new": false
   },
   {
    "id": "lucenenet",
@@ -3648,7 +3792,8 @@
     "very"
    ],
    "lastRelease": "2026-06-22",
-   "committers": 18
+   "committers": 18,
+   "new": false
   },
   {
    "id": "incubator-luovell",
@@ -3672,7 +3817,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": null
+   "committers": null,
+   "new": true
   },
   {
    "id": "magpie",
@@ -3702,7 +3848,8 @@
     "very"
    ],
    "lastRelease": "2026-07-12",
-   "committers": 29
+   "committers": 29,
+   "new": true
   },
   {
    "id": "mahout",
@@ -3729,7 +3876,8 @@
     "active"
    ],
    "lastRelease": "2026-05-31",
-   "committers": 36
+   "committers": 36,
+   "new": false
   },
   {
    "id": "incubator-maka",
@@ -3753,7 +3901,8 @@
     "very"
    ],
    "lastRelease": "2026-12-11",
-   "committers": 29
+   "committers": 29,
+   "new": true
   },
   {
    "id": "manifoldcf",
@@ -3781,7 +3930,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 25
+   "committers": 25,
+   "new": false
   },
   {
    "id": "maven",
@@ -3809,7 +3959,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 77
+   "committers": 77,
+   "new": false
   },
   {
    "id": "mina",
@@ -3838,7 +3989,8 @@
     "very"
    ],
    "lastRelease": "2026-10-28",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "perl-mod-perl",
@@ -3867,7 +4019,8 @@
     "very"
    ],
    "lastRelease": "2026-11-22",
-   "committers": 21
+   "committers": 21,
+   "new": false
   },
   {
    "id": "myfaces",
@@ -3895,7 +4048,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 81
+   "committers": 81,
+   "new": false
   },
   {
    "id": "mynewt",
@@ -3923,7 +4077,8 @@
     "very"
    ],
    "lastRelease": "2026-07-21",
-   "committers": 37
+   "committers": 37,
+   "new": false
   },
   {
    "id": "netbeans",
@@ -3952,7 +4107,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 84
+   "committers": 84,
+   "new": false
   },
   {
    "id": "nifi",
@@ -3980,7 +4136,8 @@
     "very"
    ],
    "lastRelease": "2026-12-03",
-   "committers": 56
+   "committers": 56,
+   "new": false
   },
   {
    "id": "incubator-nullaway",
@@ -4001,7 +4158,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 9
+   "committers": 9,
+   "new": true
   },
   {
    "id": "nutch",
@@ -4031,7 +4189,8 @@
     "very"
    ],
    "lastRelease": "2026-09-08",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "nuttx",
@@ -4056,7 +4215,8 @@
     "very"
    ],
    "lastRelease": "2026-10-04",
-   "committers": 42
+   "committers": 42,
+   "new": false
   },
   {
    "id": "ofbiz",
@@ -4089,7 +4249,8 @@
     "very"
    ],
    "lastRelease": "2026-12-02",
-   "committers": 66
+   "committers": 66,
+   "new": false
   },
   {
    "id": "opendal",
@@ -4115,7 +4276,8 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 40
+   "committers": 40,
+   "new": false
   },
   {
    "id": "openjpa",
@@ -4145,7 +4307,8 @@
     "very"
    ],
    "lastRelease": "2026-11-20",
-   "committers": 37
+   "committers": 37,
+   "new": false
   },
   {
    "id": "openmeetings",
@@ -4176,7 +4339,8 @@
     "very"
    ],
    "lastRelease": "2026-11-28",
-   "committers": 30
+   "committers": 30,
+   "new": false
   },
   {
    "id": "opennlp",
@@ -4203,8 +4367,9 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-14",
-   "committers": 27
+   "lastRelease": "2026-12-16",
+   "committers": 27,
+   "new": false
   },
   {
    "id": "openoffice",
@@ -4229,7 +4394,8 @@
     "very"
    ],
    "lastRelease": "2026-10-15",
-   "committers": 141
+   "committers": 141,
+   "new": false
   },
   {
    "id": "incubator-openserverless",
@@ -4259,7 +4425,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 14
+   "committers": 14,
+   "new": false
   },
   {
    "id": "openwebbeans",
@@ -4286,7 +4453,8 @@
     "very"
    ],
    "lastRelease": "2026-08-07",
-   "committers": 21
+   "committers": 21,
+   "new": false
   },
   {
    "id": "openwhisk",
@@ -4309,7 +4477,8 @@
     "quiet"
    ],
    "lastRelease": "2024-09-23",
-   "committers": 54
+   "committers": 54,
+   "new": false
   },
   {
    "id": "orc",
@@ -4340,7 +4509,8 @@
     "very"
    ],
    "lastRelease": "2026-07-13",
-   "committers": 50
+   "committers": 50,
+   "new": false
   },
   {
    "id": "incubator-ossie",
@@ -4364,7 +4534,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 18
+   "committers": 18,
+   "new": true
   },
   {
    "id": "incubator-otava",
@@ -4390,7 +4561,8 @@
     "very"
    ],
    "lastRelease": "2026-12-06",
-   "committers": 8
+   "committers": 8,
+   "new": false
   },
   {
    "id": "incubator-ozhera",
@@ -4415,7 +4587,8 @@
     "active"
    ],
    "lastRelease": "2026-06-05",
-   "committers": 14
+   "committers": 14,
+   "new": false
   },
   {
    "id": "ozone",
@@ -4444,7 +4617,8 @@
     "very"
    ],
    "lastRelease": "2026-10-30",
-   "committers": 94
+   "committers": 94,
+   "new": false
   },
   {
    "id": "paimon",
@@ -4469,7 +4643,8 @@
     "very"
    ],
    "lastRelease": "2026-11-25",
-   "committers": 39
+   "committers": 39,
+   "new": false
   },
   {
    "id": "parquet",
@@ -4498,7 +4673,8 @@
     "very"
    ],
    "lastRelease": "2026-11-11",
-   "committers": 43
+   "committers": 43,
+   "new": false
   },
   {
    "id": "pdfbox",
@@ -4526,7 +4702,8 @@
     "very"
    ],
    "lastRelease": "2026-07-12",
-   "committers": 21
+   "committers": 21,
+   "new": false
   },
   {
    "id": "incubator-pegasus",
@@ -4551,7 +4728,8 @@
     "quiet"
    ],
    "lastRelease": "2023-12-11",
-   "committers": 19
+   "committers": 19,
+   "new": false
   },
   {
    "id": "pekko",
@@ -4575,7 +4753,8 @@
     "very"
    ],
    "lastRelease": "2026-12-01",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "phoenix",
@@ -4605,7 +4784,8 @@
     "very"
    ],
    "lastRelease": "2026-06-29",
-   "committers": 60
+   "committers": 60,
+   "new": false
   },
   {
    "id": "pig",
@@ -4633,7 +4813,8 @@
     "quiet"
    ],
    "lastRelease": "2025-06-16",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "pinot",
@@ -4662,8 +4843,9 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-10-28",
-   "committers": 50
+   "lastRelease": "2026-12-16",
+   "committers": 50,
+   "new": false
   },
   {
    "id": "plc4x",
@@ -4696,7 +4878,8 @@
     "very"
    ],
    "lastRelease": "2026-09-07",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "poi",
@@ -4723,7 +4906,8 @@
     "very"
    ],
    "lastRelease": "2026-09-23",
-   "committers": 43
+   "committers": 43,
+   "new": false
   },
   {
    "id": "polaris",
@@ -4754,7 +4938,8 @@
     "very"
    ],
    "lastRelease": "2026-11-29",
-   "committers": 33
+   "committers": 33,
+   "new": false
   },
   {
    "id": "ponymail",
@@ -4783,7 +4968,8 @@
     "quiet"
    ],
    "lastRelease": "2020-07-03",
-   "committers": 10
+   "committers": 10,
+   "new": true
   },
   {
    "id": "apr-portable-runtime",
@@ -4809,7 +4995,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 68
+   "committers": 68,
+   "new": false
   },
   {
    "id": "incubator-pouchdb",
@@ -4832,7 +5019,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 10
+   "committers": 10,
+   "new": false
   },
   {
    "id": "pulsar",
@@ -4862,7 +5050,8 @@
     "very"
    ],
    "lastRelease": "2026-10-26",
-   "committers": 87
+   "committers": 87,
+   "new": false
   },
   {
    "id": "qpid",
@@ -4896,7 +5085,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 53
+   "committers": 53,
+   "new": false
   },
   {
    "id": "ranger",
@@ -4925,7 +5115,8 @@
     "very"
    ],
    "lastRelease": "2026-08-05",
-   "committers": 41
+   "committers": 41,
+   "new": false
   },
   {
    "id": "creadur-rat",
@@ -4952,7 +5143,8 @@
     "active"
    ],
    "lastRelease": "2026-03-20",
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "ratis",
@@ -4973,7 +5165,8 @@
     "very"
    ],
    "lastRelease": "2026-12-12",
-   "committers": 34
+   "committers": 34,
+   "new": false
   },
   {
    "id": "reqsign",
@@ -5002,7 +5195,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 9
+   "committers": 9,
+   "new": true
   },
   {
    "id": "resilientdb",
@@ -5025,7 +5219,8 @@
     "very"
    ],
    "lastRelease": "2026-10-12",
-   "committers": 40
+   "committers": 40,
+   "new": true
   },
   {
    "id": "tcl-rivet",
@@ -5054,7 +5249,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "rocketmq",
@@ -5077,7 +5273,8 @@
     "very"
    ],
    "lastRelease": "2026-08-26",
-   "committers": 77
+   "committers": 77,
+   "new": false
   },
   {
    "id": "roller",
@@ -5107,7 +5304,8 @@
     "very"
    ],
    "lastRelease": "2026-12-02",
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "royale",
@@ -5134,30 +5332,8 @@
     "active"
    ],
    "lastRelease": "2026-04-07",
-   "committers": 20
-  },
-  {
-   "id": "rya",
-   "name": "Apache Rya",
-   "desc": "scalable storage, retrieval, and analysis of RDF data",
-   "homepage": "https://rya.apache.org",
-   "pmc": "rya",
-   "language": [],
-   "area": [
-    "Databases & storage"
-   ],
-   "kind": [],
-   "maturity": [
-    "established"
-   ],
-   "size": [
-    "small"
-   ],
-   "activity": [
-    "quiet"
-   ],
-   "lastRelease": "2020-12-22",
-   "committers": 12
+   "committers": 20,
+   "new": false
   },
   {
    "id": "samza",
@@ -5186,7 +5362,8 @@
     "quiet"
    ],
    "lastRelease": "2023-01-13",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "santuario",
@@ -5214,7 +5391,8 @@
     "quiet"
    ],
    "lastRelease": "2025-04-11",
-   "committers": 18
+   "committers": 18,
+   "new": false
   },
   {
    "id": "sdap",
@@ -5235,7 +5413,8 @@
     "quiet"
    ],
    "lastRelease": "2024-10-29",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "incubator-seata",
@@ -5256,7 +5435,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 49
+   "committers": 49,
+   "new": false
   },
   {
    "id": "seatunnel",
@@ -5285,7 +5465,8 @@
     "very"
    ],
    "lastRelease": "2026-11-17",
-   "committers": 42
+   "committers": 42,
+   "new": false
   },
   {
    "id": "sedona",
@@ -5310,7 +5491,8 @@
     "very"
    ],
    "lastRelease": "2026-10-05",
-   "committers": 26
+   "committers": 26,
+   "new": false
   },
   {
    "id": "serf",
@@ -5337,7 +5519,8 @@
     "quiet"
    ],
    "lastRelease": "2023-05-31",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "servicecomb",
@@ -5363,7 +5546,8 @@
     "very"
    ],
    "lastRelease": "2026-11-10",
-   "committers": 38
+   "committers": 38,
+   "new": false
   },
   {
    "id": "shardingsphere",
@@ -5388,7 +5572,8 @@
     "active"
    ],
    "lastRelease": "2026-02-23",
-   "committers": 63
+   "committers": 63,
+   "new": false
   },
   {
    "id": "shenyu",
@@ -5414,7 +5599,8 @@
     "very"
    ],
    "lastRelease": "2026-11-06",
-   "committers": 67
+   "committers": 67,
+   "new": false
   },
   {
    "id": "shiro",
@@ -5442,7 +5628,8 @@
     "very"
    ],
    "lastRelease": "2026-11-12",
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "singa",
@@ -5467,7 +5654,8 @@
     "active"
    ],
    "lastRelease": "2026-03-25",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "skywalking",
@@ -5494,7 +5682,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 64
+   "committers": 64,
+   "new": false
   },
   {
    "id": "sling",
@@ -5522,7 +5711,8 @@
     "very"
    ],
    "lastRelease": "2026-12-11",
-   "committers": 55
+   "committers": 55,
+   "new": false
   },
   {
    "id": "solr",
@@ -5552,7 +5742,8 @@
     "very"
    ],
    "lastRelease": "2026-12-07",
-   "committers": 105
+   "committers": 105,
+   "new": false
   },
   {
    "id": "sourcelume",
@@ -5575,7 +5766,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 9
+   "committers": 9,
+   "new": true
   },
   {
    "id": "spamassassin",
@@ -5602,7 +5794,8 @@
     "active"
    ],
    "lastRelease": "2025-08-30",
-   "committers": 32
+   "committers": 32,
+   "new": false
   },
   {
    "id": "spark",
@@ -5635,7 +5828,8 @@
     "very"
    ],
    "lastRelease": "2026-11-22",
-   "committers": 104
+   "committers": 104,
+   "new": false
   },
   {
    "id": "sis-spatial-information-system",
@@ -5663,7 +5857,8 @@
     "very"
    ],
    "lastRelease": "2026-10-13",
-   "committers": 22
+   "committers": 22,
+   "new": false
   },
   {
    "id": "steve",
@@ -5690,7 +5885,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 11
+   "committers": 11,
+   "new": false
   },
   {
    "id": "storm",
@@ -5717,7 +5913,8 @@
     "very"
    ],
    "lastRelease": "2026-11-11",
-   "committers": 49
+   "committers": 49,
+   "new": false
   },
   {
    "id": "stormcrawler",
@@ -5738,7 +5935,8 @@
     "very"
    ],
    "lastRelease": "2026-11-23",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "streampark",
@@ -5764,7 +5962,8 @@
     "active"
    ],
    "lastRelease": "2025-10-31",
-   "committers": 22
+   "committers": 22,
+   "new": false
   },
   {
    "id": "streampipes",
@@ -5791,7 +5990,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 35
+   "committers": 35,
+   "new": false
   },
   {
    "id": "struts",
@@ -5819,7 +6019,8 @@
     "very"
    ],
    "lastRelease": "2026-11-26",
-   "committers": 59
+   "committers": 59,
+   "new": false
   },
   {
    "id": "subversion",
@@ -5847,7 +6048,8 @@
     "very"
    ],
    "lastRelease": "2026-10-07",
-   "committers": 92
+   "committers": 92,
+   "new": false
   },
   {
    "id": "superset",
@@ -5879,7 +6081,8 @@
     "very"
    ],
    "lastRelease": "2026-11-22",
-   "committers": 81
+   "committers": 81,
+   "new": false
   },
   {
    "id": "synapse",
@@ -5910,7 +6113,8 @@
     "quiet"
    ],
    "lastRelease": "2023-05-10",
-   "committers": 37
+   "committers": 37,
+   "new": false
   },
   {
    "id": "syncope",
@@ -5937,7 +6141,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 27
+   "committers": 27,
+   "new": false
   },
   {
    "id": "systemds",
@@ -5963,7 +6168,8 @@
     "very"
    ],
    "lastRelease": "2026-07-24",
-   "committers": 39
+   "committers": 39,
+   "new": false
   },
   {
    "id": "tapestry",
@@ -5991,7 +6197,8 @@
     "very"
    ],
    "lastRelease": "2026-11-01",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "teaclave",
@@ -6012,7 +6219,8 @@
     "quiet"
    ],
    "lastRelease": "2023-05-31",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "incubator-texera",
@@ -6040,7 +6248,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "tez",
@@ -6068,7 +6277,8 @@
     "quiet"
    ],
    "lastRelease": "2025-05-12",
-   "committers": 36
+   "committers": 36,
+   "new": false
   },
   {
    "id": "thrift",
@@ -6109,7 +6319,8 @@
     "very"
    ],
    "lastRelease": "2026-09-30",
-   "committers": 45
+   "committers": 45,
+   "new": false
   },
   {
    "id": "tika",
@@ -6137,7 +6348,8 @@
     "very"
    ],
    "lastRelease": "2026-12-09",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "tinkerpop",
@@ -6163,7 +6375,8 @@
     "very"
    ],
    "lastRelease": "2026-11-30",
-   "committers": 31
+   "committers": 31,
+   "new": false
   },
   {
    "id": "tomcat",
@@ -6191,7 +6404,8 @@
     "very"
    ],
    "lastRelease": "2026-12-09",
-   "committers": 51
+   "committers": 51,
+   "new": false
   },
   {
    "id": "tomee",
@@ -6220,7 +6434,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 36
+   "committers": 36,
+   "new": false
   },
   {
    "id": "incubator-toree",
@@ -6241,7 +6456,8 @@
     "quiet"
    ],
    "lastRelease": "2022-02-16",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "trafficserver-traffic-server",
@@ -6268,7 +6484,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 72
+   "committers": 72,
+   "new": false
   },
   {
    "id": "training",
@@ -6289,7 +6506,8 @@
     "active"
    ],
    "lastRelease": "2025-09-05",
-   "committers": 18
+   "committers": 18,
+   "new": false
   },
   {
    "id": "tsfile",
@@ -6322,7 +6540,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 23
+   "committers": 23,
+   "new": false
   },
   {
    "id": "turbine",
@@ -6352,7 +6571,8 @@
     "very"
    ],
    "lastRelease": "2026-10-28",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "tvm",
@@ -6383,7 +6603,8 @@
     "very"
    ],
    "lastRelease": "2026-11-11",
-   "committers": 86
+   "committers": 86,
+   "new": false
   },
   {
    "id": "uima",
@@ -6412,7 +6633,8 @@
     "very"
    ],
    "lastRelease": "2026-11-02",
-   "committers": 26
+   "committers": 26,
+   "new": false
   },
   {
    "id": "uniffle",
@@ -6435,7 +6657,8 @@
     "active"
    ],
    "lastRelease": "2025-09-19",
-   "committers": 24
+   "committers": 24,
+   "new": false
   },
   {
    "id": "unomi",
@@ -6464,7 +6687,8 @@
     "very"
    ],
    "lastRelease": "2026-12-02",
-   "committers": 17
+   "committers": 17,
+   "new": false
   },
   {
    "id": "vcl",
@@ -6496,7 +6720,8 @@
     "quiet"
    ],
    "lastRelease": "2025-03-24",
-   "committers": 10
+   "committers": 10,
+   "new": false
   },
   {
    "id": "velocity",
@@ -6524,7 +6749,8 @@
     "very"
    ],
    "lastRelease": "2026-12-04",
-   "committers": 16
+   "committers": 16,
+   "new": false
   },
   {
    "id": "wayang",
@@ -6551,7 +6777,8 @@
     "very"
    ],
    "lastRelease": "2026-12-07",
-   "committers": 18
+   "committers": 18,
+   "new": false
   },
   {
    "id": "whimsy",
@@ -6574,7 +6801,8 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 10
+   "committers": 10,
+   "new": false
   },
   {
    "id": "wicket",
@@ -6601,7 +6829,8 @@
     "very"
    ],
    "lastRelease": "2026-12-14",
-   "committers": 35
+   "committers": 35,
+   "new": false
   },
   {
    "id": "ws-wss4j",
@@ -6629,7 +6858,8 @@
     "very"
    ],
    "lastRelease": "2026-11-16",
-   "committers": 223
+   "committers": 223,
+   "new": false
   },
   {
    "id": "xalan-j",
@@ -6659,7 +6889,8 @@
     "very"
    ],
    "lastRelease": "2026-12-15",
-   "committers": 59
+   "committers": 59,
+   "new": false
   },
   {
    "id": "xerces-j",
@@ -6686,7 +6917,8 @@
     "quiet"
    ],
    "lastRelease": "2024-10-14",
-   "committers": 19
+   "committers": 19,
+   "new": false
   },
   {
    "id": "incubator-xtable",
@@ -6709,7 +6941,8 @@
     "very"
    ],
    "lastRelease": "2026-11-23",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "yetus",
@@ -6739,7 +6972,8 @@
     "quiet"
    ],
    "lastRelease": "2025-03-04",
-   "committers": 12
+   "committers": 12,
+   "new": false
   },
   {
    "id": "yunikorn",
@@ -6768,7 +7002,8 @@
     "very"
    ],
    "lastRelease": "2026-10-06",
-   "committers": 41
+   "committers": 41,
+   "new": false
   },
   {
    "id": "zeppelin",
@@ -6799,7 +7034,8 @@
     "active"
    ],
    "lastRelease": "2026-05-25",
-   "committers": 29
+   "committers": 29,
+   "new": false
   },
   {
    "id": "zookeeper",
@@ -6826,7 +7062,8 @@
     "very"
    ],
    "lastRelease": "2026-11-24",
-   "committers": 35
+   "committers": 35,
+   "new": false
   }
  ]
 }

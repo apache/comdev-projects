@@ -1852,6 +1852,58 @@
 "shortdesc": "open source Big Data Management System"
 },
 {
+"chair": "tison",
+"established": "2026-12",
+"group": "asyncband",
+"homepage": "https://asyncband.apache.org",
+"id": "asyncband",
+"name": "Apache Asyncband",
+"reporting": 2,
+"roster": {
+"andylokandy": {
+"date": "2026-12-16",
+"name": "Andy Lok"
+},
+"ariesdevil": {
+"date": "2026-12-16",
+"name": "Yijun Zhao"
+},
+"iqwqi": {
+"date": "2026-12-16",
+"name": "Bohao Zhang"
+},
+"jbonofre": {
+"date": "2026-12-16",
+"name": "Jean-Baptiste Onofr\u00e9"
+},
+"nanami": {
+"date": "2026-12-16",
+"name": "Jinlin Zhu"
+},
+"orthur": {
+"date": "2026-12-16",
+"name": "Orthur"
+},
+"tison": {
+"date": "2026-12-16",
+"name": "Zili Chen"
+},
+"twice": {
+"date": "2026-12-16",
+"name": "Mingyang Liu"
+},
+"xuanwo": {
+"date": "2026-12-16",
+"name": "Hao Ding"
+},
+"xyz": {
+"date": "2026-12-16",
+"name": "Yunze Xu"
+}
+},
+"shortdesc": "a runtime-agnostic library providing essential synchronization primitives for asynchronous Rust programming"
+},
+{
 "chair": "madhan",
 "charter": "The mission of Apache Atlas is the creation and maintenance of software related to a scalable and extensible set of core foundational governance services - enabling enterprises to effectively and efficiently meet their compliance requirements",
 "established": "2017-06",
@@ -8158,6 +8210,62 @@
 "shortdesc": "a template engine."
 },
 {
+"chair": "rawkintrevo",
+"established": "2026-12",
+"group": "frontrange",
+"homepage": "https://frontrange.apache.org",
+"id": "frontrange",
+"name": "Apache Frontrange",
+"reporting": 3,
+"roster": {
+"akm": {
+"date": "2026-12-16",
+"name": "Andrew Musselman"
+},
+"anierbeck": {
+"date": "2026-12-16",
+"name": "Achim Nierbeck"
+},
+"clr": {
+"date": "2026-12-16",
+"name": "Craig Russell"
+},
+"gstein": {
+"date": "2026-12-16",
+"name": "Greg Stein"
+},
+"hartmannathan": {
+"date": "2026-12-16",
+"name": "Nathan Hartman"
+},
+"jgenender": {
+"date": "2026-12-16",
+"name": "Jeff Genender"
+},
+"jgoodyear": {
+"date": "2026-12-16",
+"name": "Jamie Goodyear"
+},
+"kirs": {
+"date": "2026-12-16",
+"name": "Calvin Kirs"
+},
+"rawkintrevo": {
+"date": "2026-12-16",
+"name": "Trevor Grant"
+},
+"sblackmon": {
+"date": "2026-12-16",
+"name": "Steve Blackmon"
+},
+"tison": {
+"date": "2026-12-16",
+"name": "Zili Chen"
+}
+},
+"shortdesc": "AI model construction and tooling"
+},
+{
 "chair": "jinwoo",
 "charter": "The mission of Apache Geode is the creation and maintenance of software related to a data management platform that provides real-time, consistent access to data-intensive applications throughout widely distributed cloud architectures.",
 "established": "2016-11",
@@ -13813,7 +13921,7 @@
 "shortdesc": "A distributed columnar storage engine built for the Apache Hadoop ecosystem"
 },
 {
-"chair": "twice",
+"chair": "jihuayu",
 "charter": "The mission of Apache Kvrocks is the creation and maintenance of software related to a distributed key-value NoSQL database, supporting the rich data structure",
 "established": "2023-06",
 "group": "kvrocks",
@@ -19131,7 +19239,7 @@
 "shortdesc": "Multiple language implementation of the latest Advanced Message Queuing Protocol (AMQP)"
 },
 {
-"chair": "sneethir",
+"chair": "vel",
 "charter": "The mission of Apache Ranger is the creation and maintenance of software related to a data management platform that provides real-time, consistent access to data-intensive applications throughout widely distributed cloud architectures.",
 "established": "2017-01",
 "group": "ranger",
@@ -19315,7 +19423,7 @@
 "shortdesc": "a highly customizable Raft protocol implementation in Java"
 },
 {
-"chair": "tison",
+"chair": "erickguan",
 "charter": "The mission of Apache Reqsign is the creation and maintenance of software related to signing HTTP requests to cloud services",
 "established": "2026-09",
 "group": "reqsign",
@@ -19699,64 +19807,6 @@
 }
 },
 "shortdesc": "improving developer productivity in creating applications for wherever Javascript runs (and other runtimes)"
-},
-{
-"chair": "adina",
-"charter": "The mission of Apache Rya is the creation and maintenance of software related to scalable storage, retrieval, and analysis of RDF data",
-"established": "2019-09",
-"group": "rya",
-"homepage": "https://rya.apache.org/",
-"id": "rya",
-"name": "Apache Rya",
-"rdf": "https://svn.apache.org/repos/asf/comdev/projects.apache.org/trunk/data/committees/rya.rdf",
-"reporting": 1,
-"roster": {
-"adina": {
-"date": "2019-09-18",
-"name": "Adina Crainiceanu"
-},
-"billie": {
-"date": "2019-09-18",
-"name": "Billie Rinaldi"
-},
-"caleb": {
-"date": "2019-09-18",
-"name": "Caleb Meier"
-},
-"dlotts": {
-"date": "2019-09-18",
-"name": "David Lotts"
-},
-"dnrapp": {
-"date": "2019-09-18",
-"name": "David Rapp"
-},
-"elserj": {
-"date": "2019-09-18",
-"name": "Josh Elser"
-},
-"jbrown": {
-"date": "2019-09-18",
-"name": "Jennifer Brown"
-},
-"mihalik": {
-"date": "2019-09-18",
-"name": "Aaron Mihalik"
-},
-"pujav65": {
-"date": "2019-09-18",
-"name": "Puja Valiyil"
-},
-"roshanp": {
-"date": "2019-09-18",
-"name": "Roshan Punnoose"
-},
-"swagner": {
-"date": "2019-09-18",
-"name": "Steve R Wagner"
-}
-},
-"shortdesc": "scalable storage, retrieval, and analysis of RDF data"
 },
 {
 "chair": "jagadish",
@@ -23843,7 +23893,7 @@
 "shortdesc": "Java EE Web Profile built on Apache Tomcat"
 },
 {
-"chair": "bcall",
+"chair": "cmcfarlen",
 "charter": "The mission of Traffic Server is the creation and maintenance of software related to A fast, scalable and extensible HTTP/1.1 compliant caching proxy server",
 "established": "2010-04",
 "group": "trafficserver",

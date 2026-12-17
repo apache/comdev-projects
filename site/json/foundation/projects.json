@@ -9514,6 +9514,11 @@
 "pmc": "arrow",
 "release": [
 {
+"created": "2026-12-16",
+"name": "Apache Arrow Nanoarrow",
+"revision": "0.10.0"
+},
+{
 "created": "2026-08-04",
 "name": "Apache Arrow Nanoarrow",
 "revision": "0.9.0"
@@ -10978,6 +10983,15 @@
 ],
 "source": "release-catalog",
 "status": "active"
+},
+"asyncband": {
+"category": [
+"no-catalog-entry"
+],
+"homepage": "https://asyncband.apache.org",
+"name": "Apache Asyncband",
+"pmc": "asyncband",
+"source": "committees.json"
 },
 "atlas": {
 "created": "2015-05-05",
@@ -29565,6 +29579,9 @@
 "status": "active"
 },
 "cordova-amazon-fireos": {
+"category": [
+"retired"
+],
 "created": "2013-07-25",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -29593,7 +29610,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-android": {
 "bug-database": "https://github.com/apache/cordova-android/issues",
@@ -29992,6 +30009,9 @@
 "status": "retired"
 },
 "cordova-blackberry10": {
+"category": [
+"retired"
+],
 "created": "2012-06-12",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -30025,7 +30045,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-browser": {
 "bug-database": "https://github.com/apache/cordova-browser/issues",
@@ -30912,6 +30932,9 @@
 "status": "active"
 },
 "cordova-firefoxos": {
+"category": [
+"retired"
+],
 "created": "2012-06-04",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -30940,7 +30963,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-ios": {
 "bug-database": "https://github.com/apache/cordova-ios/issues",
@@ -31624,6 +31647,9 @@
 "status": "active"
 },
 "cordova-osx": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -31667,7 +31693,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-battery-status": {
 "created": "2026-12-11",
@@ -31957,6 +31983,9 @@
 "status": "active"
 },
 "cordova-plugin-compat": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -31985,9 +32014,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-console": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -32076,9 +32108,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-contacts": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -32187,7 +32222,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-device": {
 "created": "2026-12-11",
@@ -33065,6 +33100,9 @@
 "status": "active"
 },
 "cordova-plugin-globalization": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -33168,7 +33206,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-inappbrowser": {
 "bug-database": "https://github.com/apache/cordova-plugin-inappbrowser/issues",
@@ -33370,6 +33408,9 @@
 "status": "active"
 },
 "cordova-plugin-legacy-whitelist": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -33403,7 +33444,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-media": {
 "created": "2026-12-11",
@@ -34384,6 +34425,9 @@
 "status": "active"
 },
 "cordova-plugin-whitelist": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -34452,9 +34496,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugin-wkwebview-engine": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -34528,7 +34575,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-plugman": {
 "created": "2012-01-18",
@@ -34748,6 +34795,9 @@
 "status": "active"
 },
 "cordova-ubuntu": {
+"category": [
+"retired"
+],
 "created": "2013-11-07",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -34801,9 +34851,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-webos": {
+"category": [
+"retired"
+],
 "created": "2011-10-15",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -34822,9 +34875,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-windows": {
+"category": [
+"retired"
+],
 "created": "2026-12-11",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -34958,9 +35014,12 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "cordova-wp8": {
+"category": [
+"retired"
+],
 "created": "2011-10-15",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
@@ -35019,7 +35078,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "couchdb": {
 "bug-database": "https://github.com/apache/couchdb/issues",
@@ -55485,6 +55544,15 @@
 "source": "release-catalog",
 "status": "active"
 },
+"frontrange": {
+"category": [
+"no-catalog-entry"
+],
+"homepage": "https://frontrange.apache.org",
+"name": "Apache Frontrange",
+"pmc": "frontrange",
+"source": "committees.json"
+},
 "geode": {
 "bug-database": "https://issues.apache.org/jira/browse/GEODE",
 "category": [
@@ -57425,6 +57493,11 @@
 "name": "Apache Grails Core",
 "pmc": "grails",
 "release": [
+{
+"created": "2026-12-16",
+"name": "Apache Grails Core",
+"revision": "8.1.0"
+},
 {
 "created": "2026-12-13",
 "name": "Apache Grails Core",
@@ -63728,6 +63801,11 @@
 ],
 "release": [
 {
+"created": "2026-12-16",
+"name": "Apache HttpComponents Client",
+"revision": "5.7"
+},
+{
 "created": "2026-12-10",
 "name": "Apache HttpComponents Client",
 "revision": "5.6.6"
@@ -67969,58 +68047,6 @@
 "name": "Apache Amoro",
 "revision": "0.7.0-incubating"
 }
-],
-"source": "release-catalog",
-"status": "active"
-},
-"incubator-asyncband": {
-"bug-database": "https://github.com/apache/asyncband/issues",
-"created": "2026-08-18",
-"description": "Asyncband is a focused collection of composable, runtime-agnostic concurrency building blocks for async Rust. It provides synchronization, initialization, task coordination, channels, resource reuse, and workload control without choosing an executor for the application.",
-"download-page": "https://asyncband.apache.org/downloads/",
-"homepage": "https://asyncband.apache.org/",
-"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://lists.apache.org/list.html?dev@asyncband.apache.org",
-"maintainer": [
-{
-"mbox": "mailto:dev@asyncband.apache.org",
-"name": "Apache Asyncband PPMC"
-}
-],
-"name": "Apache Asyncband",
-"pmc": "incubator",
-"programming-language": [
-"Rust"
-],
-"release": [
-{
-"created": "2026-11-30",
-"name": "Apache Asyncband",
-"revision": "0.8.1"
-},
-{
-"created": "2026-11-15",
-"name": "Apache Asyncband",
-"revision": "0.8.0"
-},
-{
-"created": "2026-10-25",
-"name": "Apache Asyncband",
-"revision": "0.7.4"
-},
-{
-"created": "2026-09-30",
-"name": "Apache Asyncband",
-"revision": "0.7.3"
-},
-{
-"created": "2026-09-10",
-"name": "Apache Asyncband",
-"revision": "0.7.2"
-}
-],
-"repository": [
-"https://github.com/apache/asyncband.git"
 ],
 "source": "release-catalog",
 "status": "active"
@@ -105086,6 +105112,11 @@
 ],
 "release": [
 {
+"created": "2026-12-16",
+"name": "Apache OpenNLP",
+"revision": "3.0.1"
+},
+{
 "created": "2026-12-14",
 "name": "Apache OpenNLP",
 "revision": "2.5.14"
@@ -111240,6 +111271,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-16",
+"name": "Apache Pinot",
+"revision": "1.6.1"
+},
 {
 "created": "2026-10-28",
 "name": "Apache Pinot",
@@ -118778,6 +118814,9 @@
 "status": "active"
 },
 "rya": {
+"category": [
+"retired"
+],
 "created": "2015-09-18",
 "homepage": "https://rya.apache.org",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
@@ -118788,7 +118827,7 @@
 }
 ],
 "name": "Apache Rya",
-"pmc": "rya",
+"pmc": "attic",
 "release": [
 {
 "created": "2020-12-22",
@@ -118817,7 +118856,7 @@
 }
 ],
 "source": "release-catalog",
-"status": "active"
+"status": "retired"
 },
 "samza": {
 "bug-database": "https://issues.apache.org/jira/browse/SAMZA",
