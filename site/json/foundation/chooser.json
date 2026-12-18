@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17 02:00 UTC",
+ "generated": "2026-12-18 02:00 UTC",
  "questions": [
   {
    "id": "area",
@@ -9,7 +9,7 @@
     {
      "value": "Big data & analytics",
      "label": "Big data & analytics",
-     "count": 71
+     "count": 70
     },
     {
      "value": "Databases & storage",
@@ -44,7 +44,7 @@
     {
      "value": "Content, search & documents",
      "label": "Content, search & documents",
-     "count": 40
+     "count": 41
     },
     {
      "value": "IoT & edge",
@@ -146,12 +146,12 @@
     {
      "value": "Java",
      "label": "Java",
-     "count": 128
+     "count": 129
     },
     {
      "value": "JavaScript / TypeScript",
      "label": "JavaScript / TypeScript",
-     "count": 18
+     "count": 19
     },
     {
      "value": "PHP",
@@ -181,7 +181,7 @@
     {
      "value": "Rust",
      "label": "Rust",
-     "count": 9
+     "count": 10
     },
     {
      "value": "SQL",
@@ -196,7 +196,7 @@
     {
      "value": "Other",
      "label": "Something else",
-     "count": 8
+     "count": 9
     }
    ]
   },
@@ -230,7 +230,7 @@
     {
      "value": "small",
      "label": "Small - where every contribution is noticed",
-     "count": 84
+     "count": 86
     },
     {
      "value": "medium",
@@ -274,7 +274,7 @@
     {
      "value": "very",
      "label": "Very active - released in the last 6 months",
-     "count": 171
+     "count": 172
     },
     {
      "value": "active",
@@ -284,7 +284,7 @@
     {
      "value": "quiet",
      "label": "Quieter - could use new energy",
-     "count": 39
+     "count": 38
     }
    ]
   }
@@ -425,7 +425,6 @@
     "Python"
    ],
    "area": [
-    "Big data & analytics",
     "Integration & workflow"
    ],
    "kind": [
@@ -440,7 +439,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-11",
+   "lastRelease": "2026-12-17",
    "committers": 80,
    "new": false
   },
@@ -728,14 +727,14 @@
   {
    "id": "asyncband",
    "name": "Apache Asyncband",
-   "desc": "a runtime-agnostic library providing essential synchronization primitives for asynchronous Rust programming",
-   "homepage": "https://asyncband.apache.org",
+   "desc": "Asyncband is a focused collection of composable, runtime-agnostic concurrency building blocks for async Rust. It provides synchronization, initialization, task coordination, channels, resource reuse, and workload control without choosing an executor for the application.",
+   "homepage": "https://asyncband.apache.org/",
    "pmc": "asyncband",
-   "language": [],
-   "area": [],
-   "kind": [
-    "A library or framework I embed in my code"
+   "language": [
+    "Rust"
    ],
+   "area": [],
+   "kind": [],
    "maturity": [
     "young"
    ],
@@ -743,9 +742,9 @@
     "small"
    ],
    "activity": [
-    "quiet"
+    "very"
    ],
-   "lastRelease": null,
+   "lastRelease": "2026-11-30",
    "committers": 10,
    "new": true
   },
@@ -1207,7 +1206,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-10",
+   "lastRelease": "2026-12-17",
    "committers": 98,
    "new": false
   },
@@ -2145,7 +2144,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-11",
+   "lastRelease": "2026-12-17",
    "committers": 68,
    "new": false
   },
@@ -2177,13 +2176,14 @@
    "id": "fineract",
    "name": "Apache Fineract",
    "desc": "Core bank processing and lending",
-   "homepage": "https://fineract.apache.org",
+   "homepage": "https://fineract.apache.org/",
    "pmc": "fineract",
    "language": [
     "Java"
    ],
    "area": [
-    "Cloud & infrastructure"
+    "Cloud & infrastructure",
+    "Content, search & documents"
    ],
    "kind": [
     "A server or platform I run"
@@ -2411,12 +2411,14 @@
    "maturity": [
     "young"
    ],
-   "size": [],
+   "size": [
+    "small"
+   ],
    "activity": [
     "quiet"
    ],
    "lastRelease": null,
-   "committers": null,
+   "committers": 11,
    "new": true
   },
   {
@@ -3812,12 +3814,14 @@
    "maturity": [
     "incubating"
    ],
-   "size": [],
+   "size": [
+    "small"
+   ],
    "activity": [
     "quiet"
    ],
    "lastRelease": null,
-   "committers": null,
+   "committers": 4,
    "new": true
   },
   {
@@ -3827,6 +3831,8 @@
    "homepage": "https://github.com/apache/magpie",
    "pmc": "magpie",
    "language": [
+    "JavaScript / TypeScript",
+    "Other",
     "Python"
    ],
    "area": [
@@ -3958,7 +3964,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-15",
+   "lastRelease": "2026-12-17",
    "committers": 77,
    "new": false
   },
@@ -3988,7 +3994,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-10-28",
+   "lastRelease": "2026-12-17",
    "committers": 29,
    "new": false
   },
@@ -5922,9 +5928,13 @@
    "desc": "A scalable, mature and versatile web crawler based on Apache Storm",
    "homepage": "https://stormcrawler.apache.org/",
    "pmc": "stormcrawler",
-   "language": [],
+   "language": [
+    "Java"
+   ],
    "area": [],
-   "kind": [],
+   "kind": [
+    "A library or framework I embed in my code"
+   ],
    "maturity": [
     "young"
    ],

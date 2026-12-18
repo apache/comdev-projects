@@ -2137,7 +2137,10 @@
 "airflow": {
 "bug-database": "https://github.com/apache/airflow/issues",
 "category": [
-"big-data"
+"AI",
+"Agentic runtime",
+"Data Engineering",
+"Workflows"
 ],
 "created": "2016-03-31",
 "description": "The mission of Apache Airflow is the creation and maintenance of software\nrelated to workflow automation and scheduling that can be used to author and\nmanage data pipelines.\n",
@@ -3689,6 +3692,11 @@
 "Python"
 ],
 "release": [
+{
+"created": "2026-12-17",
+"name": "Apache Airflow Python Client",
+"revision": "3.4.1"
+},
 {
 "created": "2026-11-12",
 "name": "Apache Airflow Python Client",
@@ -10985,13 +10993,56 @@
 "status": "active"
 },
 "asyncband": {
-"category": [
-"no-catalog-entry"
+"bug-database": "https://github.com/apache/asyncband/issues",
+"created": "2026-08-18",
+"description": "Asyncband is a focused collection of composable, runtime-agnostic concurrency building blocks for async Rust. It provides synchronization, initialization, task coordination, channels, resource reuse, and workload control without choosing an executor for the application.",
+"download-page": "https://asyncband.apache.org/downloads/",
+"homepage": "https://asyncband.apache.org/",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://lists.apache.org/list.html?dev@asyncband.apache.org",
+"maintainer": [
+{
+"mbox": "mailto:dev@asyncband.apache.org",
+"name": "Apache Asyncband PMC"
+}
 ],
-"homepage": "https://asyncband.apache.org",
 "name": "Apache Asyncband",
 "pmc": "asyncband",
-"source": "committees.json"
+"programming-language": [
+"Rust"
+],
+"release": [
+{
+"created": "2026-11-30",
+"name": "Apache Asyncband",
+"revision": "0.8.1"
+},
+{
+"created": "2026-11-15",
+"name": "Apache Asyncband",
+"revision": "0.8.0"
+},
+{
+"created": "2026-10-25",
+"name": "Apache Asyncband",
+"revision": "0.7.4"
+},
+{
+"created": "2026-09-30",
+"name": "Apache Asyncband",
+"revision": "0.7.3"
+},
+{
+"created": "2026-09-10",
+"name": "Apache Asyncband",
+"revision": "0.7.2"
+}
+],
+"repository": [
+"https://github.com/apache/asyncband.git"
+],
+"source": "release-catalog",
+"status": "active"
 },
 "atlas": {
 "created": "2015-05-05",
@@ -18765,6 +18816,11 @@
 "name": "Apache Camel Karavan",
 "pmc": "camel",
 "release": [
+{
+"created": "2026-12-17",
+"name": "Apache Camel Karavan",
+"revision": "4.22.3"
+},
 {
 "created": "2026-11-17",
 "name": "Apache Camel Karavan",
@@ -48419,6 +48475,26 @@
 "pmc": "felix",
 "release": [
 {
+"created": "2026-12-17",
+"name": "Apache Felix Http",
+"revision": "6.0.6"
+},
+{
+"created": "2026-12-17",
+"name": "Apache Felix Http",
+"revision": "5.2.8"
+},
+{
+"created": "2026-12-17",
+"name": "Apache Felix Http",
+"revision": "2.0.12"
+},
+{
+"created": "2026-12-17",
+"name": "Apache Felix Http",
+"revision": "1.2.12"
+},
+{
 "created": "2026-11-04",
 "name": "Apache Felix Http",
 "revision": "6.0.4"
@@ -52104,10 +52180,14 @@
 },
 "fineract": {
 "bug-database": "https://issues.apache.org/jira/projects/FINERACT/issues/",
+"category": [
+"Banking",
+"content"
+],
 "created": "2015-12-15",
-"description": "At Apache Fineract, our mission is to build, maintain and enhance a cloud-ready core banking system for robust, scalable, and secure operations of financial institutions.",
-"download-page": "https://fineract.apache.org",
-"homepage": "https://fineract.apache.org",
+"description": "At Apache Fineract, our mission is to build, maintain and enhance a cloud-ready core banking and lending system for robust, scalable, and secure operations of financial institutions.",
+"download-page": "https://fineract.apache.org/",
+"homepage": "https://fineract.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "mailing-list": "https://lists.apache.org/list?dev@fineract.apache.org",
 "maintainer": [
@@ -52266,7 +52346,7 @@
 "repository": [
 "https://github.com/apache/fineract"
 ],
-"shortdesc": "Core bank processing and lending ",
+"shortdesc": "Core bank processing and lending",
 "source": "release-catalog",
 "status": "active"
 },
@@ -56460,7 +56540,11 @@
 "status": "active"
 },
 "geronimo-mail": {
+"bug-database": "https://issues.apache.org/jira/projects/GERONIMO/issues",
 "created": "2006-06-14",
+"description": "Apache Geronimo Mail - Apache's implementation of the Jakarta Mail 2.1 and Jakarta Activation 2.1 specifications (Jakarta EE 10 and 11).",
+"download-page": "https://downloads.apache.org/geronimo/javamail/",
+"homepage": "https://geronimo.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
 {
@@ -56476,6 +56560,9 @@
 "name": "Apache Geronimo Mail",
 "revision": "2.1"
 }
+],
+"repository": [
+"https://github.com/apache/geronimo-mail"
 ],
 "source": "release-catalog",
 "status": "active"
@@ -84691,6 +84778,9 @@
 "magpie": {
 "bug-database": "https://github.com/apache/magpie/issues",
 "category": [
+"AI",
+"Agentic skills",
+"Maintainer tools",
 "build-management"
 ],
 "created": "2026-06-17",
@@ -84708,6 +84798,8 @@
 "name": "Apache Magpie",
 "pmc": "magpie",
 "programming-language": [
+"English",
+"JavaScript",
 "Python"
 ],
 "release": [
@@ -86482,6 +86574,16 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-17",
+"name": "Apache Maven Archiver",
+"revision": "3.7.0"
+},
+{
+"created": "2026-12-17",
+"name": "Apache Maven Archiver",
+"revision": "4.0.0-beta-7"
+},
 {
 "created": "2026-10-19",
 "name": "Apache Maven Archiver",
@@ -96770,6 +96872,16 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-17",
+"name": "Apache SSHD",
+"revision": "3.0.0-M8"
+},
+{
+"created": "2026-12-17",
+"name": "Apache SSHD",
+"revision": "2.21.0"
+},
 {
 "created": "2026-10-28",
 "name": "Apache SSHD",
@@ -118822,8 +118934,8 @@
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "maintainer": [
 {
-"mbox": "mailto:dev@rya.apache.org",
-"name": "Apache Rya PMC"
+"mbox": "mailto:general@attic.apache.org",
+"name": "Apache Attic PMC"
 }
 ],
 "name": "Apache Rya",
@@ -138792,8 +138904,11 @@
 "status": "active"
 },
 "stormcrawler": {
+"category": [
+"crawler"
+],
 "created": "2024-03-19",
-"description": "A scalable, mature and versatile web crawler based on Apache Storm",
+"description": "Apache StormCrawler is an open source SDK for building distributed web crawlers based on Apache Storm®. Low-latency, scalable and polite: a collection of reusable components, written mostly in Java, under Apache License v2.",
 "download-page": "https://stormcrawler.apache.org/download/",
 "homepage": "https://stormcrawler.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
@@ -138805,6 +138920,9 @@
 ],
 "name": "Apache StormCrawler",
 "pmc": "stormcrawler",
+"programming-language": [
+"Java"
+],
 "release": [
 {
 "created": "2026-11-23",
@@ -138860,6 +138978,7 @@
 "repository": [
 "https://github.com/apache/stormcrawler"
 ],
+"shortdesc": "A scalable, mature and versatile web crawler based on Apache Storm",
 "source": "release-catalog",
 "status": "active"
 },
