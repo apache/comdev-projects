@@ -486,8 +486,7 @@ html[data-theme="dark"] input, html[data-theme="dark"] textarea, html[data-theme
 html[data-theme="dark"] table, html[data-theme="dark"] td, html[data-theme="dark"] th { border-color: #3a414c; }
 html[data-theme="dark"] pre, html[data-theme="dark"] code { background: #22272e; color: #e6e9ee; }
 html[data-theme="dark"] blockquote { color: #cfd6e0; }
-html[data-theme="dark"] span[style*="color:#666"], html[data-theme="dark"] span[style*="color: #666"],
-html[data-theme="dark"] p[style*="color:#666"], html[data-theme="dark"] p[style*="color: #666"] { color: #a0a9b4 !important; }
+html[data-theme="dark"] [style*="color:#666"], html[data-theme="dark"] [style*="color: #666"] { color: #a0a9b4 !important; }
 /* white cards and panels used on several pages */
 html[data-theme="dark"] .ask-side, html[data-theme="dark"] .hero-side, html[data-theme="dark"] .cta-card,
 html[data-theme="dark"] .result, html[data-theme="dark"] .q, html[data-theme="dark"] #load_box,
@@ -536,7 +535,7 @@ html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_butto
 /* "New!" highlight for communities started in the last six months */
 .pnew {
   display: inline-block;
-  background: linear-gradient(135deg, #ff3d6e, #d4003c);
+  background: linear-gradient(135deg, #e11d5a, #b8002f);
   color: #fff;
   font-size: .7em;
   font-weight: bold;
@@ -559,3 +558,33 @@ html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_butto
 @media (prefers-reduced-motion: reduce) {
   .pnew-big { animation: none; }
 }
+
+/* ---- Dark mode contrast fixes ----
+ * Every text colour below was checked at 4.5:1 or better (WCAG AA) against
+ * the background it sits on: page #14171c, cards #22272e, panels #1d2128.
+ * Colours that pages set for light mode (#333, #555, #666, #369, #d45500 ...)
+ * are replaced here; add a rule here when a page adds a new light-mode colour. */
+html[data-theme="dark"] .ask-side .links a { color: #8ab4f8; }
+html[data-theme="dark"] .ask-main .alt a { color: #ff9a5c; }
+html[data-theme="dark"] .pactive { color: #b9a5ff; }
+html[data-theme="dark"] td.biga { color: #8ab4f8; }
+html[data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled { color: #8a93a0 !important; }
+/* chooser.html */
+html[data-theme="dark"] .result .desc { color: #dde2ea; }
+html[data-theme="dark"] .result .why, html[data-theme="dark"] #shown,
+html[data-theme="dark"] .remaining, html[data-theme="dark"] .answers { color: #a0a9b4; }
+html[data-theme="dark"] .answers span { background: #2b313a; color: #dde2ea; }
+html[data-theme="dark"] .score { color: #ff8a93; }
+html[data-theme="dark"] .result .logo .mono { background: #2b313a; color: #b8c0f0; }
+html[data-theme="dark"] .progress { background: #2b313a; }
+html[data-theme="dark"] .btn.sec { background: #22272e; color: #ff8a93; }
+/* create.html: its light-mode boxes have ID selectors, so they need ID selectors here too */
+html[data-theme="dark"] #load_box { border-color: #3a414c; }
+html[data-theme="dark"] #load_status, html[data-theme="dark"] #load_box .hint2,
+html[data-theme="dark"] .doapform .hint2, html[data-theme="dark"] #guess_note,
+html[data-theme="dark"] td.selsum, html[data-theme="dark"] #publish .pub_who { color: #a0a9b4; }
+html[data-theme="dark"] #publish pre, html[data-theme="dark"] #doap_output {
+  background: #14171c; color: #e6e9ee; border-color: #3a414c; }
+html[data-theme="dark"] .doapform button.rm { color: #ff8a8a; }
+html[data-theme="dark"] .doapform .checks label.extra { color: #e0a050; }
+html[data-theme="dark"] code.hint.used { opacity: .8; }

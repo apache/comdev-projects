@@ -63,3 +63,7 @@ html[data-theme="dark"] #panel, html[data-theme="dark"] #tip { background: #1d21
 html[data-theme="dark"] #panel .chip, html[data-theme="dark"] #tip .chip,
 html[data-theme="dark"] #metro .bar button, html[data-theme="dark"] #panel .x { background: #262c35; border-color: #3a414c; color: #eef0f3; }
 html[data-theme="dark"] #panel .help, html[data-theme="dark"] #panel .kind, html[data-theme="dark"] #tip .d { color: #a0a9b4; }
+html[data-theme="dark"] #metro #status { color: #a0a9b4; }
+html[data-theme="dark"] .map .newtag { fill: #ff7a96; }
+html[data-theme="dark"] #panel .members { color: #a0a9b4; }
+html[data-theme="dark"] .map .lbl.sel, html[data-theme="dark"] .map .lbl.match { fill: #ff9a5c; }
