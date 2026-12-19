@@ -19394,6 +19394,11 @@
 "pmc": "camel",
 "release": [
 {
+"created": "2026-12-18",
+"name": "Apache Camel Upgrade Recipes",
+"revision": "4.24.0"
+},
+{
 "created": "2026-11-10",
 "name": "Apache Camel Upgrade Recipes",
 "revision": "4.23.0"
@@ -53756,6 +53761,11 @@
 ],
 "release": [
 {
+"created": "2026-12-16",
+"name": "Apache Flink AWS Connectors",
+"revision": "6.1.0"
+},
+{
 "created": "2026-06-10",
 "name": "Apache Flink AWS Connectors",
 "revision": "6.0.1"
@@ -67282,6 +67292,11 @@
 "pmc": "iceberg",
 "release": [
 {
+"created": "2026-12-18",
+"name": "Apache Iceberg Cpp",
+"revision": "0.5.0"
+},
+{
 "created": "2026-09-26",
 "name": "Apache Iceberg Cpp",
 "revision": "0.4.0"
@@ -76830,6 +76845,11 @@
 ],
 "release": [
 {
+"created": "2026-12-18",
+"name": "Apache JSPWiki",
+"revision": "3.0.2"
+},
+{
 "created": "2026-11-27",
 "name": "Apache JSPWiki",
 "revision": "2.12.6"
@@ -81087,6 +81107,11 @@
 "C++"
 ],
 "release": [
+{
+"created": "2026-12-18",
+"name": "Apache log4cxx",
+"revision": "2.0.0"
+},
 {
 "created": "2026-07-28",
 "name": "Apache log4cxx",
@@ -109771,6 +109796,11 @@
 "pmc": "pekko",
 "release": [
 {
+"created": "2026-12-16",
+"name": "Apache Pekko HTTP",
+"revision": "1.5.0"
+},
+{
 "created": "2026-11-25",
 "name": "Apache Pekko HTTP",
 "revision": "2.0.1"
@@ -109925,6 +109955,11 @@
 "name": "Apache Pekko Persistence Dynamodb",
 "pmc": "pekko",
 "release": [
+{
+"created": "2026-12-17",
+"name": "Apache Pekko Persistence Dynamodb",
+"revision": "2.0.0"
+},
 {
 "created": "2024-10-20",
 "name": "Apache Pekko Persistence Dynamodb",
@@ -124689,8 +124724,13 @@
 "status": "active"
 },
 "sling": {
+"bug-database": "https://issues.apache.org/jira/projects/SLING/",
+"category": [
+"content",
+"web"
+],
 "created": "2007-09-09",
-"description": "\n        Apache Sling is a web framework that uses a Java Content Repository, such as Apache Jackrabbit, \n        to store and manage content.\n        Sling applications use either scripts or Java servlets, selected based on simple name conventions, \n        to process HTTP requests in a RESTful way.\n        The embedded Apache Felix OSGi framework and console provide a dynamic runtime environment, where \n        code and content bundles can be loaded, unloaded and reconfigured at runtime.\n        As the first web framework dedicated to JSR-170 Java Content Repositories, Sling makes it very \n        simple to implement simple applications, while providing an enterprise-level framework for more complex applications.\n    ",
+"description": "Apache Sling is a web framework that uses a Java Content Repository, such as Apache Jackrabbit, to store and manage content.\r\nSling applications use either scripts or Java servlets, selected based on simple name conventions, to process HTTP requests in a RESTful way.\r\nThe embedded Apache Felix OSGi framework and console provide a dynamic runtime environment, where code and content bundles can be loaded, unloaded and reconfigured at runtime.\r\nAs the first web framework dedicated to JSR-170 Java Content Repositories, Sling makes it very simple to implement simple applications, while providing an enterprise-level framework for more complex applications.",
 "download-page": "https://sling.apache.org/site/downloads.cgi",
 "homepage": "https://sling.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
