@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 02:00 UTC",
+ "generated": "2026-12-21 02:00 UTC",
  "questions": [
   {
    "id": "area",
@@ -64,7 +64,7 @@
     {
      "value": "Integration & workflow",
      "label": "Integration & workflow",
-     "count": 30
+     "count": 31
     }
    ]
   },
@@ -546,7 +546,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-10-08",
+   "lastRelease": "2026-12-21",
    "committers": 18,
    "new": false
   },
@@ -894,7 +894,7 @@
     "very"
    ],
    "lastRelease": "2026-11-19",
-   "committers": 102,
+   "committers": 105,
    "new": false
   },
   {
@@ -2198,7 +2198,7 @@
     "very"
    ],
    "lastRelease": "2026-10-29",
-   "committers": 58,
+   "committers": 59,
    "new": false
   },
   {
@@ -2281,7 +2281,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-16",
+   "lastRelease": "2026-12-20",
    "committers": 132,
    "new": false
   },
@@ -2526,7 +2526,7 @@
     "very"
    ],
    "lastRelease": "2026-12-08",
-   "committers": 48,
+   "committers": 49,
    "new": false
   },
   {
@@ -3736,7 +3736,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-18",
+   "lastRelease": "2026-12-20",
    "committers": 49,
    "new": false
   },
@@ -4053,7 +4053,7 @@
    "activity": [
     "very"
    ],
-   "lastRelease": "2026-12-14",
+   "lastRelease": "2026-12-20",
    "committers": 81,
    "new": false
   },
@@ -4540,7 +4540,7 @@
     "quiet"
    ],
    "lastRelease": null,
-   "committers": 18,
+   "committers": 19,
    "new": true
   },
   {
@@ -5126,15 +5126,16 @@
   },
   {
    "id": "creadur-rat",
-   "name": "Apache Rat",
-   "desc": "Apache Rat improves accuracy and efficiency when reviewing and auditing releases.",
+   "name": "Apache RAT",
+   "desc": "Apache RAT is a release audit tool, focused on licenses with a CLI, Maven and Ant integration.",
    "homepage": "https://creadur.apache.org/rat/",
    "pmc": "creadur",
    "language": [
     "Java"
    ],
    "area": [
-    "Build, testing & dev tools"
+    "Build, testing & dev tools",
+    "Integration & workflow"
    ],
    "kind": [
     "A tool I use from the command line or IDE"
