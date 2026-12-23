@@ -10381,6 +10381,11 @@
 "pmc": "artemis",
 "release": [
 {
+"created": "2026-12-22",
+"name": "Apache Artemis",
+"revision": "2.58.0"
+},
+{
 "created": "2026-09-09",
 "name": "Apache Artemis",
 "revision": "2.57.0"
@@ -58275,6 +58280,26 @@
 ],
 "release": [
 {
+"created": "2026-12-22",
+"name": "Apache Groovy",
+"revision": "7.0.0-alpha-1"
+},
+{
+"created": "2026-12-22",
+"name": "Apache Groovy",
+"revision": "6.0.2"
+},
+{
+"created": "2026-12-22",
+"name": "Apache Groovy",
+"revision": "5.1.5"
+},
+{
+"created": "2026-12-22",
+"name": "Apache Groovy",
+"revision": "4.0.34"
+},
+{
 "created": "2026-11-30",
 "name": "Apache Groovy",
 "revision": "6.0.1"
@@ -80842,7 +80867,7 @@
 "download-page": "https://logging.apache.org/flume/2.x/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -80960,10 +80985,10 @@
 ],
 "created": "2026-12-03",
 "description": "Apache Flume HTTP provides the components that let Flume agents exchange events over HTTP:\nthe HTTP source accepts events over HTTP or HTTPS, with pluggable JSON and BLOB request handlers,\nand the HTTP sink forwards events to an HTTP endpoint.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
-"download-page": "https://flume.apache.org/2.x/http/download.html",
+"download-page": "https://logging.apache.org/flume/2.x/http/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -81018,10 +81043,10 @@
 ],
 "created": "2026-12-03",
 "description": "Apache Flume JMS provides a source that consumes messages from the queues and topics of a JMS provider,\nincluding durable topic subscriptions,\nand converts them into Flume events through a pluggable converter.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
-"download-page": "https://flume.apache.org/2.x/jms/download.html",
+"download-page": "https://logging.apache.org/flume/2.x/jms/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -81047,10 +81072,10 @@
 ],
 "created": "2026-12-03",
 "description": "Apache Flume Kafka provides the components that let Flume agents interact with Apache Kafka: the Kafka source\nconsumes events from Kafka topics, the Kafka sink publishes events to Kafka topics, and the Kafka channel uses\na Kafka topic to buffer events durably.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
-"download-page": "https://flume.apache.org/2.x/kafka/download.html",
+"download-page": "https://logging.apache.org/flume/2.x/kafka/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -81076,10 +81101,10 @@
 ],
 "created": "2026-12-03",
 "description": "Apache Flume MongoDB provides a sink that writes Flume events to MongoDB collections.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
-"download-page": "https://flume.apache.org/2.x/mongodb/download.html",
+"download-page": "https://logging.apache.org/flume/2.x/mongodb/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -81108,7 +81133,7 @@
 "download-page": "https://logging.apache.org/flume/2.x/rpc/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -81134,10 +81159,10 @@
 ],
 "created": "2023-03-16",
 "description": "Apache Flume Spring Boot provides the minimal framework required to build a Flume agent as a Spring Boot\napplication: the sources, channels and sinks of the agent are created as Spring beans and configured through\nthe Spring Boot configuration.\n\nApache Flume is a distributed, reliable, and available system for efficiently collecting, aggregating and\nmoving large amounts of log data from many different sources to a centralized data store.",
-"download-page": "https://flume.apache.org/2.x/spring-boot/download.html",
+"download-page": "https://logging.apache.org/flume/2.x/spring-boot/download.html",
 "homepage": "https://flume.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
-"mailing-list": "https://flume.apache.org/mailinglists.html",
+"mailing-list": "https://logging.apache.org/support.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@logging.apache.org",
@@ -94626,6 +94651,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-22",
+"name": "Apache Maven Source Plugin",
+"revision": "3.5.0"
+},
 {
 "created": "2025-11-29",
 "name": "Apache Maven Source Plugin",
@@ -108442,6 +108472,11 @@
 "pmc": "paimon",
 "release": [
 {
+"created": "2026-12-22",
+"name": "Apache Paimon Full Text",
+"revision": "0.3.0"
+},
+{
 "created": "2026-11-09",
 "name": "Apache Paimon Full Text",
 "revision": "0.2.0"
@@ -108616,6 +108651,11 @@
 "name": "Apache Paimon Vector Index",
 "pmc": "paimon",
 "release": [
+{
+"created": "2026-12-22",
+"name": "Apache Paimon Vector Index",
+"revision": "0.7.0"
+},
 {
 "created": "2026-11-23",
 "name": "Apache Paimon Vector Index",
@@ -113380,6 +113420,21 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-22",
+"name": "Apache Pulsar",
+"revision": "4.0.15"
+},
+{
+"created": "2026-12-22",
+"name": "Apache Pulsar",
+"revision": "4.2.6"
+},
+{
+"created": "2026-12-22",
+"name": "Apache Pulsar",
+"revision": "5.0.2"
+},
 {
 "created": "2026-10-26",
 "name": "Apache Pulsar",
