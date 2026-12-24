@@ -3139,6 +3139,11 @@
 ],
 "release": [
 {
+"created": "2026-12-23",
+"name": "Apache Airflow Providers",
+"revision": "2026-12-20"
+},
+{
 "created": "2026-12-08",
 "name": "Apache Airflow Providers",
 "revision": "2026-12-01"
@@ -6157,6 +6162,11 @@
 "name": "Apache APISIX Ingress Controller",
 "pmc": "apisix",
 "release": [
+{
+"created": "2026-12-23",
+"name": "Apache APISIX Ingress Controller",
+"revision": "2.3.0"
+},
 {
 "created": "2026-08-18",
 "name": "Apache APISIX Ingress Controller",
@@ -74130,6 +74140,11 @@
 "pmc": "james",
 "release": [
 {
+"created": "2026-12-23",
+"name": "Apache James Jdkim",
+"revision": "0.6.1"
+},
+{
 "created": "2026-12-15",
 "name": "Apache James Jdkim",
 "revision": "0.6"
@@ -105640,8 +105655,16 @@
 "status": "active"
 },
 "opennlp-models": {
+"bug-database": "https://github.com/apache/opennlp-models/issues",
+"category": [
+"models"
+],
 "created": "2017-11-02",
+"description": "Apache OpenNLP software supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. \r\n\r\nCurrently, the project provides Tokenizer, Sentence Detector, Part-of-Speech Tagger, and Lemmatizer models for numerous natural languages. The most recent models are compatible with OpenNLP >= 3.0.0. Release 1.3.0 covers the supported 2.5.x maintenance release.\r\n\r\nIn addition, the project provides a Language Detector, which is able to detect 103 languages in ISO 693-3 standard. Works well with longer texts that have at least 2 sentences or more from the same language. It is compatible with OpenNLP >= 1.8.3.",
+"download-page": "https://opennlp.apache.org/models.html",
+"homepage": "https://opennlp.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://opennlp.apache.org/mailing-lists.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@opennlp.apache.org",
@@ -105650,7 +105673,15 @@
 ],
 "name": "Apache OpenNLP Models",
 "pmc": "opennlp",
+"programming-language": [
+"Java"
+],
 "release": [
+{
+"created": "2026-12-23",
+"name": "Apache OpenNLP Models",
+"revision": "1.4"
+},
 {
 "created": "2025-06-18",
 "name": "Apache OpenNLP Models",
@@ -105702,6 +105733,10 @@
 "revision": "1.8.3"
 }
 ],
+"repository": [
+"https://github.com/apache/opennlp-models.git"
+],
+"shortdesc": "https://opennlp.apache.org/models.html",
 "source": "release-catalog",
 "status": "active"
 },
