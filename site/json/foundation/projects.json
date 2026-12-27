@@ -22194,9 +22194,9 @@
 "network-server"
 ],
 "created": "2010-11-02",
-"description": "\n      Apache Celix is a framework for C, C++14 and C++17 to develop dynamic modular software applications using component\n      and in-process service-oriented programming.\n      Apache Celix is inspired by the OSGi specification adapted for C and C++.\n    ",
+"description": "Apache Celix is an implementation of the OSGi specification adapted to C and C++. It is a framework to develop (dynamic) modular software applications using component and/or service-oriented programming.",
 "download-page": "https://celix.apache.org/download.cgi",
-"homepage": "https://celix.apache.org",
+"homepage": "https://celix.apache.org/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
 "mailing-list": "https://celix.apache.org/support/mailing-list.html",
 "maintainer": [
@@ -89181,6 +89181,11 @@
 ],
 "release": [
 {
+"created": "2026-12-26",
+"name": "Apache Maven Enforcer",
+"revision": "3.8.0"
+},
+{
 "created": "2026-10-31",
 "name": "Apache Maven Enforcer",
 "revision": "3.7.0"
@@ -94729,6 +94734,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-26",
+"name": "Apache Maven Source Plugin",
+"revision": "4.0.0-beta-2"
+},
 {
 "created": "2026-12-22",
 "name": "Apache Maven Source Plugin",
@@ -109717,6 +109727,11 @@
 "pmc": "pekko",
 "release": [
 {
+"created": "2026-12-24",
+"name": "Apache Pekko",
+"revision": "2.1.0"
+},
+{
 "created": "2026-11-05",
 "name": "Apache Pekko",
 "revision": "2.0.0"
@@ -110276,38 +110291,47 @@
 "status": "active"
 },
 "pekko-persistence-r2dbc": {
+"bug-database": "https://github.com/apache/pekko-persistence-r2dbc/issues",
 "created": "2022-10-24",
+"description": "Asynchronously writes journal and snapshot entries to configured R2DBC databases so that Apache Pekko Actors can recover state.",
+"download-page": "https://pekko.apache.org/download.html",
+"homepage": "https://pekko.apache.org/docs/pekko-persistence-r2dbc/current/",
 "license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"mailing-list": "https://pekko.apache.org/how-to-contribute.html",
 "maintainer": [
 {
 "mbox": "mailto:dev@pekko.apache.org",
 "name": "Apache Pekko PMC"
 }
 ],
-"name": "Apache Pekko Persistence R2Dbc",
+"name": "Apache Pekko Persistence R2DBC",
 "pmc": "pekko",
 "release": [
 {
 "created": "2026-06-23",
-"name": "Apache Pekko Persistence R2Dbc",
+"name": "Apache Pekko Persistence R2DBC",
 "revision": "1.2.0"
 },
 {
 "created": "2026-05-23",
-"name": "Apache Pekko Persistence R2Dbc",
+"name": "Apache Pekko Persistence R2DBC",
 "revision": "2.0.0-M1"
 },
 {
 "created": "2025-09-02",
-"name": "Apache Pekko Persistence R2Dbc",
+"name": "Apache Pekko Persistence R2DBC",
 "revision": "1.1.0"
 },
 {
 "created": "2024-12-05",
-"name": "Apache Pekko Persistence R2Dbc",
+"name": "Apache Pekko Persistence R2DBC",
 "revision": "1.1.0-M1"
 }
 ],
+"repository": [
+"https://github.com/apache/pekko-persistence-r2dbc"
+],
+"shortdesc": "Asynchronously writes journal and snapshot entries to configured R2DBC databases so that Apache Pekko Actors can recover state.",
 "source": "release-catalog",
 "status": "active"
 },
