@@ -28320,6 +28320,11 @@
 "pmc": "commons",
 "release": [
 {
+"created": "2026-12-30",
+"name": "Apache Commons Parent",
+"revision": "109"
+},
+{
 "created": "2026-12-08",
 "name": "Apache Commons Parent",
 "revision": "108"
@@ -39921,6 +39926,11 @@
 "Rust"
 ],
 "release": [
+{
+"created": "2026-12-30",
+"name": "Apache DataSketches Rust",
+"revision": "0.8.0"
+},
 {
 "created": "2026-12-04",
 "name": "Apache DataSketches Rust",
@@ -81186,6 +81196,13 @@
 "programming-language": [
 "Java"
 ],
+"release": [
+{
+"created": "2026-12-30",
+"name": "Apache Flume Kafka",
+"revision": "2.0.0"
+}
+],
 "repository": [
 "https://github.com/apache/logging-flume-kafka.git"
 ],
@@ -88818,6 +88835,11 @@
 ],
 "release": [
 {
+"created": "2026-12-30",
+"name": "Apache Maven Doxia Site Tools",
+"revision": "2.2.1"
+},
+{
 "created": "2026-12-02",
 "name": "Apache Maven Doxia Site Tools",
 "revision": "2.2.0"
@@ -90280,6 +90302,11 @@
 "Java"
 ],
 "release": [
+{
+"created": "2026-12-30",
+"name": "Apache Maven Invoker Plugin",
+"revision": "3.11.0"
+},
 {
 "created": "2026-05-05",
 "name": "Apache Maven Invoker Plugin",
@@ -105005,6 +105032,11 @@
 ],
 "release": [
 {
+"created": "2026-12-30",
+"name": "Apache OpenJPA",
+"revision": "4.3.0"
+},
+{
 "created": "2026-11-20",
 "name": "Apache OpenJPA",
 "revision": "4.2.0"
@@ -105797,6 +105829,34 @@
 "source": "release-catalog",
 "status": "active"
 },
+"opennlp-language-detection": {
+"category": [
+"library"
+],
+"created": "2026-12-30",
+"description": "Apache OpenNLP software supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. OpenNLP also includes maximum entropy and perceptron based machine learning.",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"maintainer": [
+{
+"mbox": "mailto:dev@opennlp.apache.org",
+"name": "Apache OpenNLP PMC"
+}
+],
+"name": "Apache OpenNLP Language Detection Model",
+"pmc": "opennlp",
+"programming-language": [
+"Java"
+],
+"release": [
+{
+"created": "2017-11-02",
+"name": "Apache OpenNLP Language Detection Model",
+"revision": "1.8.3"
+}
+],
+"source": "release-catalog",
+"status": "active"
+},
 "opennlp-models": {
 "bug-database": "https://github.com/apache/opennlp-models/issues",
 "category": [
@@ -105826,19 +105886,9 @@
 "revision": "1.4.0"
 },
 {
-"created": "2026-12-23",
-"name": "Apache OpenNLP Models",
-"revision": "1.4"
-},
-{
 "created": "2025-06-18",
 "name": "Apache OpenNLP Models",
 "revision": "1.3.0"
-},
-{
-"created": "2025-06-12",
-"name": "Apache OpenNLP Models",
-"revision": "1.3"
 },
 {
 "created": "2024-11-25",
@@ -105846,19 +105896,9 @@
 "revision": "1.2.0"
 },
 {
-"created": "2024-11-23",
-"name": "Apache OpenNLP Models",
-"revision": "1.2"
-},
-{
 "created": "2024-10-22",
 "name": "Apache OpenNLP Models",
 "revision": "1.1.0"
-},
-{
-"created": "2024-10-11",
-"name": "Apache OpenNLP Models",
-"revision": "1.1"
 },
 {
 "created": "2024-07-25",
@@ -105869,22 +105909,60 @@
 "created": "2024-06-24",
 "name": "Apache OpenNLP Models",
 "revision": "1.0.0"
-},
-{
-"created": "2021-05-29",
-"name": "Apache OpenNLP Models",
-"revision": "1.0"
-},
-{
-"created": "2017-11-02",
-"name": "Apache OpenNLP Models",
-"revision": "1.8.3"
 }
 ],
 "repository": [
 "https://github.com/apache/opennlp-models.git"
 ],
 "shortdesc": "https://opennlp.apache.org/models.html",
+"source": "release-catalog",
+"status": "active"
+},
+"opennlp-ud-models": {
+"category": [
+"library"
+],
+"created": "2026-12-30",
+"description": "Apache OpenNLP software supports the most common NLP tasks, such as tokenization, sentence segmentation, part-of-speech tagging, named entity extraction, chunking, parsing, and coreference resolution. These tasks are usually required to build more advanced text processing services. OpenNLP also includes maximum entropy and perceptron based machine learning.",
+"license": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+"maintainer": [
+{
+"mbox": "mailto:dev@opennlp.apache.org",
+"name": "Apache OpenNLP PMC"
+}
+],
+"name": "Apache OpenNLP UD Models",
+"pmc": "opennlp",
+"programming-language": [
+"Java"
+],
+"release": [
+{
+"created": "2026-12-23",
+"name": "Apache OpenNLP UD Models",
+"revision": "1.4"
+},
+{
+"created": "2025-06-12",
+"name": "Apache OpenNLP UD Models",
+"revision": "1.3"
+},
+{
+"created": "2024-11-23",
+"name": "Apache OpenNLP UD Models",
+"revision": "1.2"
+},
+{
+"created": "2024-10-11",
+"name": "Apache OpenNLP UD Models",
+"revision": "1.1"
+},
+{
+"created": "2021-05-29",
+"name": "Apache OpenNLP UD Models",
+"revision": "1.0"
+}
+],
 "source": "release-catalog",
 "status": "active"
 },
@@ -110377,6 +110455,11 @@
 "name": "Apache Pekko Persistence R2DBC",
 "pmc": "pekko",
 "release": [
+{
+"created": "2026-12-30",
+"name": "Apache Pekko Persistence R2DBC",
+"revision": "2.0.0"
+},
 {
 "created": "2026-06-23",
 "name": "Apache Pekko Persistence R2DBC",
@@ -118133,6 +118216,11 @@
 "Rust"
 ],
 "release": [
+{
+"created": "2026-12-30",
+"name": "Apache Reqsign",
+"revision": "0.22.0"
+},
 {
 "created": "2026-11-30",
 "name": "Apache Reqsign",
